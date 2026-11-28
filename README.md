@@ -51,14 +51,12 @@ Durante o desenvolvimento, use `npm run dev` (recompila o Sass ao salvar e mant�
 - [Product Requirements Document (PRD)](./docs/prd.md) — requisitos e histórias de usuário.
 - [Arquitetura](./docs/architecture.md) — versões, ER (Mermaid), rotas e fluxo de APIs.
 - [Design System](./docs/designsystem.md) — tokens, componentes e implementação em Sass.
-- [Checklist de Indicadores de Desempenho](./docs/checklist.md) — o que foi feito e onde.
-- [Erros encontrados e como corrigir](./docs/erros-e-correcoes.md) · [Aula sobre as mudanças](./docs/aula-mudancas.md) · [Roteiro da defesa](./docs/apresentacao-defesa.md)
 
 ---
 
 ## ✅ Checklist do Projeto
 
-Detalhes e evidências por item em [`docs/checklist.md`](./docs/checklist.md).
+Detalhes e evidências por item em [`docs/checklist.md`](./docs/checklist.md) o que foi feito e onde.
 
 ---
 
