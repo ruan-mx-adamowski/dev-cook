@@ -5,7 +5,6 @@
 
 ### RA1 - Utilizar Frameworks CSS para estilização de elementos HTML e criação de layouts responsivos
 
-<<<<<<< HEAD
 - [x] **ID01:** Prototipa interfaces adaptáveis para no mínimo os tamanhos de tela mobile e desktop, usando ferramentas de IA (Stitch) e/ou design (Figma).
   - _Evidência:_ link do protótipo no Stitch e imagens mobile (390px) e desktop no `README.md`; o código final respeita esses dois tamanhos.
 - [x] **ID02:** Implementa layout responsivo com Framework CSS (Bootstrap) usando Flexbox ou Grid do próprio framework.
