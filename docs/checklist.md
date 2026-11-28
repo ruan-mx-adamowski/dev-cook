@@ -54,7 +54,6 @@
 * [ ] **ID12:** Aplica expressões regulares (REGEX) para validações customizadas (e-mail, tempo de preparo, CEP).
 * [x] **ID13:** Utiliza elementos de seleção em formulários (`checkbox`, `radio`, `select`) para coleta de dados.
 * [ ] **ID14:** Implementa leitura e escrita no Web Storage (`localStorage`/`sessionStorage`) para persistir dados localmente no cliente (favoritos/preferências).
->>>>>>> 51d41d915c8dee0547e7db4320c758c0e2008989
 
 ### RA3 - Aplicar ferramentas para otimização do processo de desenvolvimento web
 
