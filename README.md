@@ -46,17 +46,6 @@ Durante o desenvolvimento, use `npm run dev` (recompila o Sass ao salvar e mant�
 
 ---
 
-## 🗂️ Estrutura
-
-```
-docs/      documentação (PRD, arquitetura, design system, checklist, guias da defesa)
-public/    site (HTML, css/main.css gerado, img, js em módulos)
-src/scss/  fonte do Sass (abstracts, base, layout, components, pages)
-db.json    banco do JSON Server
-```
-
----
-
 ## 📚 Documentação Técnica
 
 - [Product Requirements Document (PRD)](./docs/prd.md) — requisitos e histórias de usuário.
@@ -67,15 +56,7 @@ db.json    banco do JSON Server
 
 ---
 
-## ✅ Checklist (resumo)
-
-| RA                                    | IDs       | Estado |
-| :------------------------------------ | :-------- | :----- |
-| RA1 — Frameworks CSS e responsividade | ID01–ID10 | ✅     |
-| RA2 — Formulários e validações        | ID11–ID14 | ✅     |
-| RA3 — Ferramentas de desenvolvimento  | ID15–ID19 | ✅     |
-| RA4 — jQuery e plugins                | ID20–ID21 | ✅     |
-| RA5 — Requisições assíncronas         | ID22–ID24 | ✅     |
+## ✅ Checklist do Projeto
 
 Detalhes e evidências por item em [`docs/checklist.md`](./docs/checklist.md).
 
