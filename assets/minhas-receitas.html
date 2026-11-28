@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevCook — Minhas receitas</title>
+  <meta name="description" content="Todas as receitas que você cadastrou no DevCook.">
+  <meta name="theme-color" content="#1E293B">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+</head>
+<body class="page-panel">
+  <a class="visually-hidden-focusable" href="#conteudo">Pular para o conteúdo</a>
+  <header class="dc-header">
+    <div class="container dc-header__bar">
+      <a href="index.html" class="dc-brand" aria-label="DevCook — página inicial"><span class="dc-brand__icon"><i class="bi bi-cup-hot" aria-hidden="true"></i></span><span>Dev<span class="dc-brand__accent">Cook</span></span></a>
+      <nav class="dc-nav-wrap collapse" id="menuPrincipal" aria-label="Principal">
+        <ul class="dc-nav">
+          <li><a href="index.html">Explorar</a></li>
+          <li><a href="minhas-receitas.html" aria-current="page">Minhas Receitas</a></li>
+          <li><a href="favoritos.html">Favoritos <span class="dc-badge-fav" id="contadorFavoritos" hidden>0</span></a></li>
+          <li><a href="criar-receita.html">Criar Receita</a></li>
+          <li><button type="button" data-bs-toggle="modal" data-bs-target="#modal-sobre">Sobre</button></li>
+        </ul>
+      </nav>
+      <form class="dc-header__search" id="formBuscaTopo" role="search" action="index.html" method="get">
+        <div class="dc-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <label for="buscaTopo" class="visually-hidden">Buscar por ingredientes</label>
+          <input type="search" id="buscaTopo" name="q" class="form-control" placeholder="Ingredientes (ex.: alho, tomate, azeite)" autocomplete="off">
+        </div>
+      </form>
+      <ul class="dc-header__actions">
+        <li class="d-lg-none"><button type="button" class="dc-icon-btn" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir ou fechar o menu"><i class="bi bi-list" aria-hidden="true"></i></button></li>
+        <li class="dropdown" id="menuConta">
+          <button type="button" class="dc-icon-btn dc-icon-btn--avatar" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Minha conta"><i class="bi bi-person" aria-hidden="true"></i></button>
+          <ul class="dropdown-menu dropdown-menu-end dc-dropdown" id="menuContaLista">
+            <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>Entrar</a></li>
+            <li><a class="dropdown-item" href="cadastro.html"><i class="bi bi-person-plus me-2" aria-hidden="true"></i>Criar conta</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container dc-section">
+    <header class="dc-page-hero d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <hgroup>
+        <h1 id="titulo-minhas">Minhas Receitas</h1>
+        <p id="subtituloMinhas">Todas as receitas que você cadastrou na plataforma.</p>
+      </hgroup>
+      <a href="criar-receita.html" class="btn btn-dc d-inline-flex align-items-center justify-content-center gap-2"><i class="bi bi-plus-lg" aria-hidden="true"></i> Nova receita</a>
+    </header>
+
+    <section aria-labelledby="titulo-minhas">
+      <div id="avisoMinhas" role="status" aria-live="polite"></div>
+      <ul id="listaMinhas" class="dc-grid" aria-label="Suas receitas"></ul>
+      <aside id="semReceitas" class="dc-card dc-empty mt-3" hidden>
+        <i class="bi bi-journal-plus" aria-hidden="true"></i>
+        <h2 class="h4">Você ainda não cadastrou receitas</h2>
+        <p>Que tal publicar sua primeira criação?</p>
+        <a href="criar-receita.html" class="btn btn-dc">Criar receita</a>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal fade" id="modal-excluir" tabindex="-1" aria-labelledby="modal-excluir-t" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <article class="modal-content dc-modal">
+        <header class="modal-header"><h2 class="modal-title fs-5" id="modal-excluir-t">Excluir receita?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></header>
+        <div class="modal-body"><p class="mb-0">Você vai excluir <strong id="excluirNome">esta receita</strong>. Essa ação não pode ser desfeita.</p></div>
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-dc-soft" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-dc-danger d-inline-flex align-items-center gap-2" id="btnConfirmarExcluir"><i class="bi bi-trash" aria-hidden="true"></i> Excluir</button>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal-editar" tabindex="-1" aria-labelledby="modal-editar-t" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+      <form class="modal-content dc-modal" id="formEditar" novalidate>
+        <header class="modal-header"><h2 class="modal-title fs-4" id="modal-editar-t">Editar receita</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></header>
+        <div class="modal-body">
+          <div id="avisoEditar" role="alert"></div>
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="dc-field">
+                <label for="edTitulo" class="dc-label">Título</label>
+                <div class="dc-input-group"><i class="bi bi-card-heading" aria-hidden="true"></i><input id="edTitulo" name="titulo" class="form-control" type="text" minlength="3" maxlength="80" required aria-describedby="edTitulo-msg"></div>
+                <p class="dc-msg" id="edTitulo-msg">Informe um título com 3 a 80 caracteres.</p>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="dc-field">
+                <label for="edDescricao" class="dc-label">Descrição</label>
+                <div class="dc-input-group dc-input-group--area"><textarea id="edDescricao" name="descricao" class="form-control" rows="3" minlength="10" maxlength="160" required aria-describedby="edDescricao-msg"></textarea></div>
+                <p class="dc-msg" id="edDescricao-msg">Escreva de 10 a 160 caracteres.</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="dc-field dc-mono">
+                <label for="edTempo" class="dc-label">Tempo (HH:MM)</label>
+                <div class="dc-input-group"><i class="bi bi-stopwatch" aria-hidden="true"></i><input id="edTempo" name="tempo_preparo" class="form-control" type="text" inputmode="numeric" maxlength="5" pattern="\d{2}:[0-5]\d" required aria-describedby="edTempo-msg"></div>
+                <p class="dc-msg" id="edTempo-msg">Use HH:MM, ex.: 00:45.</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="dc-field dc-mono">
+                <label for="edCalorias" class="dc-label">Calorias (kcal)</label>
+                <div class="dc-input-group"><i class="bi bi-fire" aria-hidden="true"></i><input id="edCalorias" name="calorias" class="form-control" type="text" inputmode="numeric" maxlength="4" required aria-describedby="edCalorias-msg"></div>
+                <p class="dc-msg" id="edCalorias-msg">Informe de 1 a 5000 kcal.</p>
+              </div>
+            </div>
+            <div class="col-12">
+              <label for="edNivel" class="dc-label">Dificuldade</label>
+              <div class="dc-input-group"><i class="bi bi-reception-2" aria-hidden="true"></i><select id="edNivel" name="nivel_dificuldade" class="form-select"><option>Fácil</option><option>Médio</option><option>Difícil</option></select></div>
+            </div>
+          </div>
+        </div>
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-dc-soft" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-dc" id="btnSalvarEdicao">Salvar alterações</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal-receita" tabindex="-1" aria-labelledby="modal-receita-t" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-sm-down">
+      <article class="modal-content dc-modal">
+        <header class="modal-header">
+          <h2 class="modal-title fs-4" id="modal-receita-t">Receita</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </header>
+        <div class="modal-body">
+          <div class="row g-3">
+            <figure class="col-md-5 mb-0">
+              <img id="modalImagem" src="img/placeholder-recipe.svg" alt="" width="600" height="450">
+            </figure>
+            <section class="col-md-7" aria-label="Resumo">
+              <p id="modalDescricao" class="text-secondary"></p>
+              <ul class="dc-meta" id="modalMeta"></ul>
+              <ul class="d-flex flex-wrap gap-2 list-unstyled mt-3 mb-0" id="modalTags"></ul>
+            </section>
+          </div>
+          <section aria-labelledby="modalIngTitulo">
+            <h3 id="modalIngTitulo">Ingredientes</h3>
+            <ul class="dc-ingredients" id="modalIngredientes"></ul>
+          </section>
+          <section aria-labelledby="modalPreparoTitulo">
+            <h3 id="modalPreparoTitulo">Modo de preparo</h3>
+            <ol class="dc-steps" id="modalPreparo"></ol>
+          </section>
+        </div>
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-dc-outline d-inline-flex align-items-center gap-2" id="modalFavoritar" aria-pressed="false"><i class="bi bi-star" aria-hidden="true"></i> <span>Favoritar</span></button>
+          <button type="button" class="btn btn-dc" data-bs-dismiss="modal">Fechar</button>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal-sobre" tabindex="-1" aria-labelledby="modal-sobre-t" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <article class="modal-content dc-modal">
+        <header class="modal-header">
+          <h2 class="modal-title fs-5" id="modal-sobre-t">Sobre o DevCook</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </header>
+        <div class="modal-body">
+          <p>O DevCook ajuda você a descobrir receitas com os ingredientes que já tem em casa, acompanhar calorias e guardar seu próprio livro de receitas.</p>
+          <p class="mb-0 text-secondary">Projeto acadêmico de Desenvolvimento Web: Bootstrap 5.3.8, Sass, jQuery, JSON Server, ViaCEP e TheMealDB.</p>
+        </div>
+        <footer class="modal-footer"><button type="button" class="btn btn-dc" data-bs-dismiss="modal">Entendi</button></footer>
+      </article>
+    </div>
+  </div>
+
+  <footer class="dc-footer">
+    <div class="container">
+      <nav class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4" aria-label="Rodapé">
+        <p class="d-flex flex-wrap align-items-center gap-2 mb-0">
+          <a href="index.html" class="dc-brand dc-brand--sm"><span class="dc-brand__icon"><i class="bi bi-cup-hot" aria-hidden="true"></i></span><span>Dev<span class="dc-brand__accent">Cook</span></span></a>
+          <span>&mdash; Gastronomia orientada a código</span>
+        </p>
+        <ul class="dc-footer__links">
+          <li><a href="https://www.themealdb.com/api.php" target="_blank" rel="noopener">TheMealDB API <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>
+          <li><a href="https://viacep.com.br" target="_blank" rel="noopener">ViaCEP API <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>
+          <li><a href="https://github.com/ruan-mx-adamowski/projeto-dev_cook" target="_blank" rel="noopener">Repositório GitHub <i class="bi bi-github" aria-hidden="true"></i></a></li>
+        </ul>
+      </nav>
+      <p class="d-flex flex-column flex-md-row justify-content-between gap-2 small mb-0">
+        <span>&copy; 2026 DevCook. Projeto acadêmico.</span>
+        <span class="dc-num">v1.1.0 &bull; dev-cookx</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/pages/minhas-receitas.js"></script>
+</body>
+</html>

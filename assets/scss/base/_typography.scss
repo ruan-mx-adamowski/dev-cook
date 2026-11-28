@@ -1,0 +1,66 @@
+// base/_typography.scss — tipografia responsiva (mobile-first + clamp)
+
+// Mobile-first: tamanho base pequeno, cresce a partir de md
+body {
+  font-size: 1rem;
+  line-height: 1.6;
+
+  @include respond-to(md) {
+    font-size: 1.0625rem;
+  }
+}
+
+// Títulos fluidos com clamp(mínimo, preferido, máximo)
+h1,
+.h1 {
+  @include fluid-type(1.75rem, calc(1.2rem + 2.4vw), 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+h2,
+.h2 {
+  @include fluid-type(1.375rem, calc(1.1rem + 1.2vw), 1.875rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+h3,
+.h3 {
+  @include fluid-type(1.125rem, calc(1rem + 0.5vw), 1.375rem);
+  font-weight: 700;
+}
+
+// Números e dados técnicos: JetBrains Mono (tempo, kcal, CEP...)
+.dc-num {
+  font-family: $font-mono;
+  font-weight: 600;
+  font-size: 0.875em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dc-eyebrow {
+  @include chip(rgba(255, 107, 53, 0.14), $chef-orange-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+}
+
+.dc-lead {
+  color: $text-muted;
+  font-size: 1.0625rem;
+  max-width: 40rem;
+}
+
+.dc-accent {
+  color: $chef-orange;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  @include focus-ring;
+}

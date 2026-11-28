@@ -1,0 +1,107 @@
+// components/_modal.scss — modais (detalhe da receita, confirmações) e toasts
+
+.dc-modal {
+  border: 0;
+  border-radius: to-rem($radius-lg);
+  overflow: hidden;
+
+  .modal-header,
+  .modal-footer {
+    border-color: $border;
+  }
+
+  .modal-title {
+    font-family: $font-display;
+    font-weight: 800;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: to-rem($radius-md);
+  }
+
+  h3 {
+    margin: space(2) 0 space(1);
+    font-size: 1.0625rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .dc-modal {
+    border-radius: 0;
+  }
+}
+
+// Ingredientes e passos
+.dc-ingredients {
+  margin: 0;
+  padding-left: space(2.5);
+
+  li {
+    margin-bottom: 0.25rem;
+  }
+}
+
+.dc-steps {
+  display: grid;
+  gap: space(1.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+
+  li {
+    display: flex;
+    gap: space(1.5);
+    counter-increment: passo;
+
+    &::before {
+      content: counter(passo);
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: to-rem(28);
+      height: to-rem(28);
+      border-radius: $radius-pill;
+      background: $chef-orange;
+      color: #fff;
+      font-family: $font-mono;
+      font-weight: 700;
+      font-size: 0.8125rem;
+    }
+  }
+}
+
+// Toasts (componente Toast do Bootstrap) — avisos rápidos no canto da tela
+.dc-toasts {
+  position: fixed;
+  right: space(2);
+  bottom: space(2);
+  z-index: 1100;
+  display: grid;
+  gap: space(1);
+  max-width: calc(100vw - 2rem);
+}
+
+.dc-toast {
+  --bs-toast-bg: #{$dev-slate};
+  --bs-toast-color: #fff;
+  --bs-toast-border-width: 0;
+  --bs-toast-border-radius: #{to-rem($radius-sm)};
+  width: auto;
+  max-width: to-rem(352);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: $shadow-md;
+
+  &--ok .bi {
+    color: #4ade80;
+  }
+
+  &--error .bi {
+    color: #fca5a5;
+  }
+}

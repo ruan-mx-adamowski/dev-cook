@@ -6,27 +6,52 @@ Este documento especifica a arquitetura técnica, versionamento de tecnologias, 
 
 ## 📌 Especificação de Versões (Tecnologias & Dependências)
 
-Para garantir reprodutibilidade e consistência no desenvolvimento (humano e por assistentes de IA), as tecnologias devem seguir estritamente as versões mapeadas abaixo:
+Para garantir reprodutibilidade, as tecnologias seguem **exatamente** as versões abaixo (fixadas no `package.json`, sem `^`):
 
-| Tecnologia / Lib | Versão Exata | Função no Sistema |
-| :--- | :--- | :--- |
-| **HTML5** | W3C Standard | Estrutura semântica dos documentos |
-| **CSS3** | W3C Standard | Customização de layout e temas |
-| **Bootstrap** | `v5.3.8` | Grid responsivo, modais, formulários e cards |
-| **jQuery** | `v3.7.1` | Manipulação do DOM e requisições AJAX |
-| **Spoonacular API** | `v1 REST API` | Busca por ingredientes e dados nutricionais |
-| **JSON Server** | `v0.17.4` | Backend fake / Mock REST local (`db.json`) |
-| **ViaCEP API** | REST / JSON | Consulta e autopreenchimento de CEP |
-| **Node.js** | `v20.x LTS` | Ambiente de execução para JSON Server |
-| **npm** | `v10.x` | Gerenciador de pacotes do projeto |
+| Tecnologia / Lib            | Versão Exata                      | Função no Sistema                                                                            |
+| :-------------------------- | :-------------------------------- | :------------------------------------------------------------------------------------------- |
+| **HTML5**                   | W3C Standard                      | Estrutura semântica dos documentos                                                           |
+| **CSS3 + Sass (Dart Sass)** | `1.77.6`                          | Estilos modulares: variáveis, mixins, funções e laços (`src/scss`)                           |
+| **Bootstrap**               | `5.3.8`                           | Grid responsivo, modais, toasts, formulários e cards (código-fonte Sass via npm; JS via CDN) |
+| **Bootstrap Icons**         | `1.11.3`                          | Ícones (CDN)                                                                                 |
+| **jQuery**                  | `3.7.1`                           | Manipulação do DOM, eventos, animações e requisições AJAX (CDN)                              |
+| **jQuery Mask Plugin**      | `1.14.16`                         | Máscaras de CEP, tempo (`00:00`) e calorias (CDN)                                            |
+| **JSON Server**             | `0.17.4`                          | Backend fake / Mock REST local (`db.json`) + servidor estático de `public/`                  |
+| **TheMealDB API**           | `v1` (chave pública de teste `1`) | Busca de receitas globais por ingrediente                                                    |
+| **ViaCEP API**              | REST / JSON                       | Consulta e autopreenchimento de CEP                                                          |
+| **ESLint / Prettier**       | `8.57.1` / `3.3.3`                | Qualidade e padronização do código                                                           |
+| **Node.js**                 | `v20.x LTS`                       | Ambiente de execução (JSON Server, Sass, linters)                                            |
+| **npm**                     | `v10.x`                           | Gerenciador de pacotes do projeto                                                            |
+
+> **Correção em relação à versão anterior:** a Spoonacular saiu da tabela de versões ativas. O PRD pede a TheMealDB, que não exige chave secreta. A Spoonacular fica como evolução futura (nutrição).
+
+---
+
+## 🗂️ Estrutura de Pastas
+
+```
+dev-cookx/
+├── docs/                  # prd, architecture, designsystem, checklist (+ guias da defesa)
+├── public/                # tudo que o navegador abre (raiz do servidor)
+│   ├── *.html             # index, login, cadastro, criar-receita, minhas-receitas, favoritos, 404
+│   ├── css/main.css       # GERADO pelo Sass (não editar à mão)
+│   ├── img/               # favicon, placeholder SVG, ilustração WebP/JPG
+│   └── js/
+│       ├── config.js, storage.js, validators.js, recipes.js
+│       ├── api.js, auth.js, favorites.js, forms.js, ui.js
+│       └── pages/         # um arquivo por página (home, login, cadastro, ...)
+├── src/scss/              # fonte do Sass (abstracts, base, layout, components, pages)
+├── db.json                # banco do JSON Server
+└── package.json           # scripts e dependências
+```
+
+`public/` é servido pelo próprio JSON Server (`--static ./public`), então **site e API ficam na mesma origem** (`http://localhost:3000`).
 
 ---
 
 ## 🗄️ Modelo de Dados (Diagrama ER)
 
-Diagrama de Entidade-Relacionamento do sistema para dados locais persididos via **JSON Server** ou **LocalStorage**.
-
-### 📐 Diagrama de Relacionamento (Mermaid)
+Dados locais persistidos via **JSON Server** (usuários, categorias, receitas) e **localStorage** (favoritos, preferências, sessão).
 
 ```mermaid
 erDiagram
@@ -39,7 +64,7 @@ erDiagram
         int id PK
         string nome
         string email
-        string senha
+        string senha "hash SHA-256"
         string cep
         string logradouro
         string bairro
@@ -58,11 +83,15 @@ erDiagram
         int usuario_id FK
         int categoria_id FK
         string titulo
-        string modo_preparo
-        string tempo_preparo
+        string descricao
+        string ingredientes "um por linha"
+        string modo_preparo "um passo por linha"
+        string tempo_preparo "HH:MM"
+        int calorias "kcal por porção"
         string url_imagem
-        string tags_dieteticas
+        string tags_dieteticas "separadas por vírgula"
         string nivel_dificuldade
+        string criado_em
     }
 
     FAVORITO {
@@ -73,82 +102,73 @@ erDiagram
     }
 ```
 
+> **Correção:** o ER original não tinha `ingredientes`, `calorias`, `descricao` nem `criado_em`, mas o PRD (US05 e US07) exige ingredientes e valor calórico. Os campos foram adicionados.
+> **Decisão sobre FAVORITO:** no código, favoritos ficam no `localStorage` (chave `devcook:favoritos`), conforme a US06. A entidade permanece no diagrama como modelo lógico e existe vazia no `db.json` para uma futura migração ao JSON Server.
+
+### 1. Entidade: USUARIO
+
+- _id (Inteiro, PK)_, _nome_, _email_ (minúsculo, único), _senha_ (**hash SHA-256** de `email:senha`, nunca texto puro), _cep, logradouro, bairro, cidade, uf_ (preenchidos pelo ViaCEP).
+
+### 2. Entidade: CATEGORIA
+
+- _id_, _nome_ (Pratos Principais, Massas, Sobremesas, Saladas, Bebidas, Panificação, Sopas), _icone_ (classe do Bootstrap Icons).
+
+### 3. Entidade: RECEITA
+
+- Campos conforme o diagrama. `tempo_preparo` usa máscara `00:00`; `tags_dieteticas` guarda as opções marcadas (ex.: `"Vegano, Low-Carb"`); `nivel_dificuldade` vem de botões de rádio (Fácil, Médio, Difícil); `url_imagem` aceita URL `https://` ou imagem WebP embutida (upload reduzido no navegador).
+
+### 4. Entidade: FAVORITO
+
+- Guardada no navegador: lista de objetos-receita com `chave` (`local:3` ou `mealdb:52772`) e `favoritadoEm`.
+
+---
+
+## 🔌 Contrato das APIs
+
+### JSON Server (`http://localhost:3000`) — via `$.ajax`
+
+| Método   | Rota                             | Uso                             |
+| :------- | :------------------------------- | :------------------------------ |
+| `GET`    | `/receitas?_sort=id&_order=desc` | Catálogo da home                |
+| `GET`    | `/receitas?usuario_id=1`         | Minhas Receitas                 |
+| `POST`   | `/receitas`                      | Criar receita                   |
+| `PATCH`  | `/receitas/:id`                  | Editar receita                  |
+| `DELETE` | `/receitas/:id`                  | Excluir receita                 |
+| `GET`    | `/categorias`                    | Selects e contadores            |
+| `GET`    | `/usuarios?email=x`              | Login / checar e-mail duplicado |
+| `POST`   | `/usuarios`                      | Cadastro                        |
+
+### APIs públicas — via `fetch`
+
+| API       | Endpoint                                   | Uso                                     |
+| :-------- | :----------------------------------------- | :-------------------------------------- |
+| ViaCEP    | `GET https://viacep.com.br/ws/{cep}/json/` | Evento `blur`/`input` do CEP            |
+| TheMealDB | `GET .../filter.php?i={ingrediente}`       | Um pedido por ingrediente (em paralelo) |
+| TheMealDB | `GET .../lookup.php?i={id}`                | Detalhes (ingredientes e preparo)       |
+
 ---
 
 ## 🔀 Fluxo de Integração de APIs
 
 ```
 +-----------------------------------------------------------------------+
-|                            FRONTEND (DevCook)                         |
-|                 (Bootstrap 5.3 + jQuery 3.7.1 / JS ES6+)              |
+|                    FRONTEND (DevCook — public/)                       |
+|        Bootstrap 5.3.8 + Sass + jQuery 3.7.1 (módulos ES6)            |
 +--------------------+----------------------------------+---------------+
                      |                                  |
-    (Requisição AJAX)|                                  |(Requisição Fetch/AJAX)
+        ($.ajax)     |                                  |   (fetch + Promise.all)
                      v                                  v
 +--------------------+--------+               +---------+---------------------+
-|      JSON Server v0.17.4    |               |       Spoonacular API v1      |
-|    (Receitas Autorais /     |               | (Receitas Globais / Busca por |
-|      Usuários / Favs)       |               | Ingredientes / Nutrição)    |
+|      JSON Server v0.17.4    |               |  TheMealDB v1  |  ViaCEP      |
+|  usuarios / receitas /      |               |  receitas por  |  endereço    |
+|  categorias  (db.json)      |               |  ingrediente   |  por CEP     |
 +-----------------------------+               +-------------------------------+
 ```
 
-### Estratégia de Consumo das Receitas:
-1. **Catálogo Unificado:** O frontend executará chamadas assíncronas concorrentes (`Promise.all` ou múltiplos `$.ajax`) para consumir:
-   - As receitas cadastradas pelos usuários locais via **JSON Server**.
-   - As receitas globais fornecidas pela **Spoonacular API** (`https://api.spoonacular.com/recipes/findByIngredients`).
-2. **Preenchimento de Endereço:** Utilização da **ViaCEP API** (`https://viacep.com.br/ws/{cep}/json/`) disparada no evento `blur` do campo de CEP.
-3. **Módulo de Nutrição (Futuro):** Consumo do endpoint `/recipes/{id}/nutritionWidget.json` da Spoonacular API para cálculo automático de macronutrientes e calorias.
+### Estratégia de consumo das receitas
 
-### 1. Entidade: USUARIO (Users)
--Guarda as informações de cadastro e autenticação das pessoas que acessam o sistema.
-
-- *id (Inteiro, Chave Primária): Identificador único do usuário.*
-
- - *nome (Texto): Nome completo.*
-
-- *email (Texto): E-mail para acesso/login.*
-
-- *senha (Texto): Senha criptografada/validada com (REGEX).*
-
-- *cep, logradouro, bairro, cidade, uf (Texto): Dados do endereço preenchidos via API do ViaCEP.*
-
-### 2. Entidade: CATEGORIA (Categories)
--Guarda as categorias disponíveis para classificação dos pratos.
-
-- *id (Inteiro, Chave Primária): Identificador único da categoria.*
-
-- *nome (Texto): Nome da categoria (ex.: Massas, Sobremesas, Saladas, Bebidas).*
-
-- *icone (Texto): Classe do ícone ou imagem da categoria.*
-
-### 3. Entidade: RECEITA (Recipes)
--Guarda todas as receitas cadastradas pelos usuários no banco fake (db.json do JSON Server).
-
-- *id (Inteiro, Chave Primária): Identificador único da receita.*
-
-- *usuario_id (Inteiro, Chave Estrangeira): ID do usuário autor da receita.*
-
-- *categoria_id (Inteiro, Chave Estrangeira): ID da categoria à qual pertence.*
-
-- *titulo (Texto): Nome do prato.*
-
-- *modo_preparo (Texto): Instruções passo a passo.*
-
-- *tempo_preparo (Texto): Duração formatada por máscara (ex.: 00:45).*
-
-- *url_imagem (Texto): Caminho da imagem (otimizada em WebP).*
-
-- *tags_dieteticas (Texto): Seleção de opções (ex.: Vegano, Sem Glúten, Low-Carb).*
-
-- *nivel_dificuldade (Texto): Opção selecionada em botão de rádio (Fácil, Médio, Difícil).*
-
-### 4. Entidade: FAVORITO (Favorites)
--Associa os usuários às receitas que eles marcaram com estrela (persistido no localStorage do navegador ou via JSON Server).
-
-- *id (Inteiro, Chave Primária): Identificador do registro.*
-
-- *usuario_id (Inteiro, Chave Estrangeira): ID do usuário que favoritou.*
-
-- *receita_id (Inteiro, Chave Estrangeira): ID da receita favoritada.*
-
-- *data_adicao (Texto): Data em que a receita foi gravada nos favoritos.*
+1. **Catálogo unificado:** receitas do JSON Server e da TheMealDB são convertidas para o **mesmo formato** (`recipes.js`) e misturadas na mesma lista.
+2. **Busca por despensa:** uma requisição por ingrediente (`Promise.all`), contagem de acertos por prato e ordenação por compatibilidade.
+3. **Endereço:** ViaCEP no evento `blur` do CEP, com cache do último CEP consultado.
+4. **Falhas:** cada API tem mensagem amigável própria (servidor local fora do ar, TheMealDB indisponível, CEP não encontrado, ViaCEP indisponível).
+5. **Módulo de nutrição (futuro):** `nutritionWidget.json` da Spoonacular, via back-end para proteger a chave.

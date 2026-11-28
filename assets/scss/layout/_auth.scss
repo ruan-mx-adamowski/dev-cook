@@ -1,0 +1,166 @@
+// layout/_auth.scss — telas de login e cadastro (cartão dividido em duas partes)
+
+.auth-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: space(2);
+
+  @include respond-to(md) {
+    padding: space(4);
+  }
+}
+
+// Mobile: coluna única estreita | tablet: formulário centralizado | desktop: duas colunas
+.auth-card {
+  display: grid;
+  width: 100%;
+  max-width: to-rem(480);
+  overflow: hidden;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: to-rem($radius-lg);
+  box-shadow: $shadow-md;
+
+  @include respond-to(md) {
+    max-width: to-rem(576);
+  }
+
+  @include respond-to(lg) {
+    max-width: to-rem(1100);
+    grid-template-columns: 5fr 6fr;
+
+    &--wide {
+      grid-template-columns: 5fr 7fr;
+      max-width: to-rem(1180);
+    }
+  }
+}
+
+.auth-aside {
+  display: none; // só aparece a partir de lg
+  flex-direction: column;
+  justify-content: space-between;
+  gap: space(3);
+  padding: space(5);
+  background: radial-gradient(circle at 100% 0%, rgba(255, 107, 53, 0.35), transparent 55%), $dev-slate;
+  color: rgba(255, 255, 255, 0.85);
+
+  @include respond-to(lg) {
+    display: flex;
+  }
+
+  h2 {
+    color: #fff;
+    margin: 0;
+  }
+
+  .dc-lead {
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  picture,
+  img {
+    display: block;
+    width: 100%;
+  }
+
+  img {
+    height: auto; // vence o atributo height do HTML (que só reserva espaço)
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: to-rem($radius-md);
+  }
+}
+
+.auth-features {
+  display: grid;
+  gap: space(1.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: space(1.5);
+    align-items: flex-start;
+  }
+
+  .bi {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: to-rem(28);
+    height: to-rem(28);
+    border-radius: $radius-pill;
+    background: rgba(255, 107, 53, 0.2);
+    color: $chef-orange;
+  }
+
+  strong {
+    display: block;
+    color: #fff;
+  }
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  padding: space(3);
+
+  @include respond-to(md) {
+    padding: space(5);
+  }
+
+  &__foot {
+    margin-top: auto;
+    padding-top: space(3);
+    text-align: center;
+    color: $text-muted;
+    font-size: 0.9375rem;
+  }
+}
+
+.dc-divider {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  color: $text-muted;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: $border;
+  }
+}
+
+// "Terminal" decorativo (cadastro)
+.dc-terminal {
+  margin: 0;
+  padding: space(2);
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: to-rem($radius-sm);
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  color: #e2e8f0;
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: space(1);
+    color: $amber-gold;
+    font-weight: 600;
+  }
+
+  pre {
+    margin: 0;
+    color: inherit;
+    white-space: pre-wrap;
+  }
+}

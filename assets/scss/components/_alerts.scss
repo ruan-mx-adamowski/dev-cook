@@ -1,0 +1,60 @@
+// components/_alerts.scss — alertas e estados vazios
+
+.dc-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: space(1.5);
+  margin: 0 0 space(2);
+  padding: space(1.5) space(2);
+  border: 1px solid transparent;
+  border-radius: to-rem($radius-sm);
+  font-size: 0.9375rem;
+
+  > .bi {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  &__body {
+    flex: 1 1 auto;
+
+    strong {
+      display: block;
+    }
+  }
+
+  &--error {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: $error-ink;
+  }
+
+  &--ok {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: $ok-ink;
+  }
+
+  &--info {
+    background: $surface-elevated;
+    border-color: $border;
+    color: $text;
+  }
+}
+
+.dc-empty {
+  padding: space(5) space(3);
+  text-align: center;
+  color: $text-muted;
+
+  > .bi {
+    font-size: 2.5rem;
+    color: $chef-orange;
+  }
+
+  h2,
+  h3 {
+    margin: space(1) 0;
+    color: $text;
+  }
+}

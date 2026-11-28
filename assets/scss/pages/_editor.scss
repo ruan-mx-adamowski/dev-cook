@@ -1,0 +1,99 @@
+// pages/_editor.scss — criar/editar receita, minhas receitas e dicas
+
+.dc-editor {
+  display: grid;
+  gap: space(4);
+
+  &__section {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+
+    @include respond-to(sm) {
+      flex-direction: row;
+      justify-content: flex-end;
+    }
+  }
+}
+
+.dc-form-section {
+  display: flex;
+  align-items: center;
+  gap: space(1.5);
+  float: none;
+  width: 100%;
+  margin-bottom: space(2);
+  padding: 0;
+  font-family: $font-display;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: $text;
+}
+
+.dc-step-num {
+  display: grid;
+  place-items: center;
+  width: to-rem(28);
+  height: to-rem(28);
+  border-radius: $radius-pill;
+  background: $dev-slate;
+  color: #fff;
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+}
+
+.dc-tips {
+  display: grid;
+  gap: space(1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  color: $text-muted;
+
+  li {
+    display: flex;
+    gap: space(1);
+  }
+
+  .bi {
+    color: $ok;
+  }
+}
+
+// Pré-visualização da foto escolhida
+.dc-preview {
+  margin: space(1) 0 0;
+
+  img {
+    width: 100%;
+    max-width: to-rem(320);
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: to-rem($radius-md);
+    border: 1px solid $border;
+  }
+}
+
+// Ações do dono (editar / excluir) dentro do card
+.dc-own-actions {
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+  margin: 0;
+
+  @include respond-to(sm) {
+    flex-direction: row;
+
+    > * {
+      flex: 1 1 0;
+    }
+  }
+}

@@ -1,0 +1,265 @@
+// components/_cards.scss — card genérico, card de receita e grade de resultados
+
+.dc-card {
+  @include card-surface($radius-md);
+  padding: space(3);
+}
+
+// ---------- Grade de receitas: CSS Grid PURO (sem classes do Bootstrap) ----------
+// auto-fill + minmax = quantas colunas couberem, cada uma com no mínimo 16rem.
+// Mobile: 1 coluna | tablet: 2 | desktop: 3 a 4 (conforme o espaço)
+.dc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(to-rem(256), 1fr));
+  gap: space(2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &--list {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ---------- Card de receita ----------
+.dc-recipe {
+  @include card-surface($radius-md);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $shadow-md;
+  }
+
+  // Imagem responsiva: caixa com proporção fixa + object-fit
+  &__media {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 16 / 10;
+    background: $surface-elevated;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dc-fav {
+      position: absolute;
+      top: space(1);
+      right: space(1);
+    }
+  }
+
+  &__tags {
+    position: absolute;
+    left: space(1);
+    bottom: space(1);
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(0.5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: space(1);
+    padding: space(2);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  &__desc {
+    @include clamp-lines(2);
+    margin: 0;
+    color: $text-muted;
+    font-size: 0.9375rem;
+  }
+
+  &__footer {
+    margin-top: auto;
+    padding-top: space(1);
+  }
+}
+
+// Chip sobre a foto (categoria / restrição)
+.dc-tagchip {
+  @include chip(rgba(255, 255, 255, 0.94), $text);
+  font-size: 0.75rem;
+  padding: 0.15rem 0.6rem;
+}
+
+// Indicadores numéricos: JetBrains Mono + ícone
+.dc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(1) space(2);
+  margin: 0;
+  padding: space(1) space(1.5);
+  list-style: none;
+  background: $surface-elevated;
+  border-radius: to-rem($radius-sm);
+  font-family: $font-mono;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: $text;
+
+  .bi {
+    color: $chef-orange;
+    margin-right: 0.25rem;
+  }
+}
+
+// Modo lista: card na horizontal a partir de md
+@include respond-to(md) {
+  .dc-grid--list .dc-recipe {
+    flex-direction: row;
+
+    &__media {
+      flex: 0 0 38%;
+      aspect-ratio: auto;
+      min-height: to-rem(200);
+    }
+  }
+}
+
+// Cabeçalho da área de resultados
+.dc-results-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(2);
+  margin-bottom: space(2);
+
+  h2 {
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+    color: $text-muted;
+  }
+}
+
+.dc-badge-count {
+  @include chip($surface-elevated, $text-muted);
+  margin-left: space(1);
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  vertical-align: middle;
+}
+
+.dc-view {
+  display: inline-flex;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid $border;
+  border-radius: to-rem($radius-sm);
+  background: $surface-elevated;
+
+  &__btn {
+    @include touch-target;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    border-radius: to-rem(6);
+    color: $text-muted;
+    cursor: pointer;
+  }
+
+  .btn-check:checked + &__btn {
+    background: $dev-slate;
+    color: #fff;
+  }
+
+  .btn-check:focus-visible + &__btn {
+    @include focus-ring;
+  }
+}
+
+// Paginação
+.dc-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(1.5);
+  margin-top: space(3);
+  padding: space(2);
+  font-size: 0.875rem;
+  color: $text-muted;
+}
+
+.dc-pager {
+  display: flex;
+  gap: space(0.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  button {
+    @include touch-target;
+    border: 1px solid $border;
+    border-radius: to-rem($radius-sm);
+    background: $surface;
+    color: $text;
+    font-weight: 700;
+
+    &:hover:not(:disabled) {
+      background: $surface-elevated;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+    }
+
+    &[aria-current="page"] {
+      background: $dev-slate;
+      border-color: $dev-slate;
+      color: #fff;
+    }
+  }
+}
+
+// Esqueleto de carregamento
+.dc-skeleton {
+  @include card-surface($radius-md);
+  min-height: to-rem(300);
+  background: linear-gradient(100deg, #f1f5f9 30%, #e2e8f0 50%, #f1f5f9 70%);
+  background-size: 200% 100%;
+  animation: dc-shimmer 1.2s linear infinite;
+}
+
+@keyframes dc-shimmer {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+// Variação do chip para fundo branco (dentro do modal)
+.dc-tagchip--soft {
+  background: $surface-elevated;
+}
+
+// Item que ocupa a linha inteira da grade (mensagem de "nada encontrado")
+.dc-grid__full {
+  grid-column: 1 / -1;
+}

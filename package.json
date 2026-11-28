@@ -1,32 +1,39 @@
 {
-  "dependencies": {
-    "bootstrap": "^5.3.8",
-    "jquery": "^4.0.0",
-    "uuid": "^14.0.2"
-  },
-  "name": "projeto-dev_cook",
-  "version": "1.0.0",
-  "description": "O **DevCook** é uma aplicação web responsiva projetada para facilitar a busca inteligente de receitas com base em ingredientes disponíveis na despensa do usuário, com suporte a filtros por restrições alimentares e categorias culinárias. Além do catálogo global, o sistema permite o cadastro de receitas autorais da comunidade e planejamento nutricional.",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "name": "dev-cookx",
+  "version": "1.1.0",
+  "private": true,
+  "description": "DevCook — catálogo inteligente de receitas por ingredientes (Bootstrap 5.3.8, Sass, jQuery, JSON Server, ViaCEP e TheMealDB).",
+  "author": "Ruan Matheus Adamowski Linhares",
+  "license": "ISC",
+  "engines": {
+    "node": ">=20"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ruan-mx-adamowski/projeto-dev_cook.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/ruan-mx-adamowski/projeto-dev_cook/issues"
-  },
   "homepage": "https://github.com/ruan-mx-adamowski/projeto-dev_cook#readme",
+  "scripts": {
+    "start": "json-server --watch db.json --static ./assets --port 3000",
+    "sass:build": "sass assets/scss/main.scss assets/css/main.css --load-path=node_modules --style=compressed --quiet-deps",
+    "sass:watch": "sass assets/scss/main.scss assets/css/main.css --load-path=node_modules --watch --quiet-deps",
+    "dev": "concurrently -n sass,api -c magenta,cyan \"npm:sass:watch\" \"npm:start\"",
+    "lint": "eslint assets/js",
+    "lint:fix": "eslint assets/js --fix",
+    "format": "prettier --write \"assets/js/**/*.js\" \"assets/scss/**/*.scss\" \"*.json\" \"*.md\" \"docs/*.md\"",
+    "format:check": "prettier --check \"assets/js/**/*.js\" \"assets/scss/**/*.scss\"",
+    "deploy": "gh-pages -d assets"
+  },
+  "dependencies": {
+    "json-server": "0.17.4"
+  },
   "devDependencies": {
-    "gh-pages": "^6.3.0"
+    "bootstrap": "^5.3.8",
+    "concurrently": "8.2.2",
+    "eslint": "8.57.1",
+    "eslint-config-prettier": "9.1.0",
+    "gh-pages": "6.3.0",
+    "prettier": "3.3.3",
+    "sass": "1.77.6"
   }
 }

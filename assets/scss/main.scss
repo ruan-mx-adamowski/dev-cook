@@ -1,5 +1,38 @@
-$primary:   #6ff124;
-$secondary: #1a6deb;   
-$black:     #000000;
+// =====================================================================
+// Compilar uma vez:   npm run sass:build   (gera assets/css/main.css)
+// Compilar sempre:    npm run sass:watch   (recompila ao salvar)
+// =====================================================================
 
-@import "../../node_modules/bootstrap/scss/bootstrap";
+// 1) Funções do Bootstrap
+@import "bootstrap/scss/functions";
+
+// 2) Tokens, funções e mixins
+@import "abstracts/variables";
+@import "abstracts/functions";
+@import "abstracts/mixins";
+
+// 3) Bootstrap 5.3.8
+@import "bootstrap/scss/bootstrap";
+
+// 4) Base
+@import "base/root";
+@import "base/typography";
+
+// 5) Layout
+@import "layout/header";
+@import "layout/footer";
+@import "layout/auth";
+
+// 6) Componentes
+@import "components/buttons";
+@import "components/forms";
+@import "components/cards";
+@import "components/pantry";
+@import "components/filters";
+@import "components/modal";
+@import "components/alerts";
+@import "components/utilities";
+
+// 7) Páginas
+@import "pages/home";
+@import "pages/editor";

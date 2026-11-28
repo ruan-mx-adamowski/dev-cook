@@ -1,0 +1,116 @@
+// components/_pantry.scss — "stack" de ingredientes, chips e presets (busca por despensa)
+
+.dc-pantry {
+  @include card-surface($radius-lg);
+  padding: space(2);
+  box-shadow: $shadow-md;
+
+  @include respond-to(md) {
+    padding: space(3);
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: space(1.5);
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    @include respond-to(sm) {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    .dc-input-group {
+      flex: 1 1 auto;
+    }
+  }
+}
+
+.dc-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(1);
+  margin: space(2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: $text-muted;
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    gap: space(0.5);
+    font-weight: 600;
+  }
+
+  &__items {
+    display: contents; // os <li> dos chips participam do flex do .dc-stack
+  }
+}
+
+// Chip de ingrediente: fundo suave com texto escuro
+.dc-chip-ing {
+  @include chip(rgba(255, 107, 53, 0.14), $text);
+  padding-right: 0.25rem;
+
+  button {
+    display: inline-grid;
+    place-items: center;
+    width: to-rem(28);
+    height: to-rem(28);
+    border: 0;
+    border-radius: $radius-pill;
+    background: transparent;
+    color: $text;
+
+    &:hover,
+    &:focus-visible {
+      background: rgba(15, 23, 42, 0.12);
+    }
+  }
+}
+
+.dc-stack__empty {
+  font-style: italic;
+}
+
+// Presets: checkbox escondido (.btn-check) + label em formato de pílula
+.dc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(1);
+  margin: space(2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: $text-muted;
+}
+
+.dc-preset {
+  @include chip($surface, $text);
+  border: 1px solid $border;
+  min-height: to-rem(36);
+  padding: 0 space(2);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+
+  &:hover {
+    border-color: $chef-orange;
+  }
+
+  .btn-check:checked + & {
+    background: $dev-slate;
+    border-color: $dev-slate;
+    color: #fff;
+  }
+
+  .btn-check:focus-visible + & {
+    @include focus-ring;
+  }
+}

@@ -1,0 +1,140 @@
+// components/_filters.scss — painel lateral de filtros
+
+.dc-filters {
+  position: relative;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: space(1);
+    margin-bottom: space(1);
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: space(1);
+      margin: 0;
+      font-size: 1.125rem;
+    }
+  }
+
+  summary {
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $text-muted;
+    padding-block: space(1);
+  }
+
+  fieldset {
+    margin: 0 0 space(2);
+    padding: 0;
+    border: 0;
+  }
+}
+
+.dc-filter-title {
+  display: flex;
+  justify-content: space-between;
+  margin: space(2) 0 space(1);
+  padding: 0;
+  float: none;
+  width: 100%;
+  font-family: $font-display;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $text;
+
+  // o valor do slider (ex.: "30 min") não vai em maiúsculas
+  output {
+    font-family: $font-mono;
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: $chef-orange-ink;
+  }
+}
+
+// Linha de checkbox com contador à direita
+.dc-check {
+  display: flex;
+  align-items: center;
+  gap: space(1);
+  min-height: to-rem($touch-min);
+  margin: 0;
+  cursor: pointer;
+  color: $text;
+  font-size: 0.9375rem;
+
+  span {
+    flex: 1 1 auto;
+  }
+}
+
+.dc-count {
+  @include chip($surface-elevated, $text-muted);
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  padding: 0 0.5rem;
+}
+
+// Slider de tempo
+.dc-range {
+  accent-color: $chef-orange;
+
+  &::-webkit-slider-thumb {
+    background: $chef-orange;
+  }
+
+  &::-moz-range-thumb {
+    background: $chef-orange;
+  }
+
+  &:focus {
+    box-shadow: none;
+
+    &::-webkit-slider-thumb {
+      box-shadow: $input-focus-box-shadow;
+    }
+  }
+}
+
+.dc-range-scale {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  color: $text-muted;
+}
+
+// Resultado: "N combinações encontradas"
+.dc-found {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(1);
+  margin-top: space(2);
+  padding: space(1.5) space(2);
+  background: $dev-slate;
+  border-radius: to-rem($radius-sm);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8125rem;
+
+  strong {
+    display: block;
+    color: #fff;
+    font-family: $font-mono;
+    font-size: 1.125rem;
+  }
+
+  .bi {
+    color: $amber-gold;
+    font-size: 1.5rem;
+  }
+}

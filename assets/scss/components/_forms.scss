@@ -1,0 +1,258 @@
+// components/_forms.scss — campos, validação visual e feedback
+
+.dc-label {
+  display: block;
+  float: none; // também é usado em <legend>, que no Bootstrap flutua
+  width: 100%;
+  padding: 0;
+  margin-bottom: space(0.5);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: $text;
+}
+
+// Grupo: ícone + input (+ botão do olho) dentro de uma caixa
+.dc-input-group {
+  display: flex;
+  align-items: center;
+  min-height: to-rem(48);
+  background: $surface-elevated;
+  border: 2px solid $border;
+  border-radius: to-rem($radius-sm);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:focus-within {
+    background: $surface;
+    border-color: $chef-orange;
+    box-shadow: $input-focus-box-shadow;
+  }
+
+  > .bi {
+    padding-left: space(1.5);
+    color: $text-muted;
+    font-size: 1.05rem;
+  }
+
+  // O .form-control do Bootstrap perde borda e fundo: quem desenha a caixa é o grupo
+  .form-control,
+  .form-select {
+    flex: 1 1 auto;
+    min-width: 0;
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0.7rem space(1.5);
+    font-size: 1rem; // 16px evita zoom automático no iOS
+    color: $text;
+
+    &::placeholder {
+      color: #7b8798;
+    }
+
+    // a seta do <select> precisa de espaço à direita
+    &.form-select {
+      padding-right: 2.25rem;
+    }
+
+    &:focus {
+      background-color: transparent;
+      box-shadow: none;
+    }
+
+    &[readonly] {
+      cursor: default;
+      color: $text-muted;
+    }
+  }
+
+  &--area {
+    align-items: flex-start;
+
+    > .bi {
+      padding-top: space(1.5);
+    }
+  }
+}
+
+// Campos com dado técnico usam JetBrains Mono (tempo, CEP, kcal)
+.dc-mono .form-control {
+  font-family: $font-mono;
+  font-weight: 600;
+}
+
+.dc-eye {
+  @include touch-target;
+  border: 0;
+  background: transparent;
+  color: $text-muted;
+  display: grid;
+  place-items: center;
+}
+
+// Mensagem de erro/sucesso do campo: escondida até o JS marcar .is-invalid / .is-valid
+.dc-msg {
+  display: none;
+  margin: space(0.5) 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.dc-field {
+  &.is-invalid {
+    .dc-input-group {
+      border-color: $error;
+      background: #fef2f2;
+    }
+
+    .dc-msg {
+      display: block;
+      color: $error-ink;
+    }
+  }
+
+  &.is-valid {
+    .dc-input-group {
+      border-color: $ok;
+    }
+
+    .dc-msg--ok {
+      display: block;
+      color: $ok-ink;
+    }
+  }
+}
+
+// Marca de seleção (checkbox/radio) na cor primária
+.form-check-input {
+  &:checked {
+    background-color: $chef-orange;
+    border-color: $chef-orange;
+  }
+
+  &:focus {
+    border-color: $chef-orange;
+    box-shadow: $input-focus-box-shadow;
+  }
+}
+
+.form-check-label {
+  color: $text-muted;
+}
+
+.dc-help {
+  display: flex;
+  align-items: center;
+  gap: space(0.5);
+  margin: space(0.5) 0 0;
+  color: $text-muted;
+  font-size: 0.8125rem;
+}
+
+// Requisitos de senha (viram verdes conforme o usuário digita)
+.dc-requirements {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(1);
+  margin: 0;
+  padding: space(1.5);
+  list-style: none;
+  background: $surface-elevated;
+  border-radius: to-rem($radius-sm);
+  font-size: 0.8125rem;
+  color: $text-muted;
+}
+
+.dc-req {
+  @include chip($border, $text-muted);
+  font-weight: 500;
+
+  &.is-ok {
+    background: #dcfce7;
+    color: $ok-ink;
+  }
+}
+
+// Indicador de status da API (ViaCEP)
+.dc-status-api {
+  display: inline-flex;
+  align-items: center;
+  gap: space(0.5);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $text-muted;
+
+  &::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: $radius-pill;
+    background: $text-muted;
+  }
+
+  &.is-loading::before {
+    background: $amber-gold;
+  }
+
+  &.is-ok {
+    color: $ok-ink;
+
+    &::before {
+      background: $ok;
+    }
+  }
+
+  &.is-error {
+    color: $error-ink;
+
+    &::before {
+      background: $error;
+    }
+  }
+}
+
+// Seletor segmentado (rádio): Fácil | Médio | Difícil
+.dc-seg {
+  display: flex;
+  gap: space(0.5);
+  padding: space(0.5);
+  margin: 0;
+  background: $surface-elevated;
+  border: 1px solid $border;
+  border-radius: to-rem($radius-sm);
+
+  &__btn {
+    flex: 1 1 0;
+    display: grid;
+    place-items: center;
+    min-height: to-rem(40);
+    margin: 0;
+    border-radius: to-rem(6);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: $text-muted;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .btn-check:checked + &__btn {
+    background: $dev-slate;
+    color: #fff;
+  }
+
+  .btn-check:focus-visible + &__btn {
+    @include focus-ring;
+  }
+}
+
+// Grupo de checkboxes em grade
+.dc-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(to-rem(140), 1fr));
+  gap: space(1) space(2);
+}

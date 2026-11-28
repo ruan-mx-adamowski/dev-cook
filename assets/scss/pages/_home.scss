@@ -1,0 +1,57 @@
+// pages/_home.scss — tela "Explorar"
+
+.dc-hero {
+  padding-block: space(5) space(3);
+  background: radial-gradient(circle at 90% 0%, rgba(255, 107, 53, 0.14), transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(255, 183, 3, 0.12), transparent 45%), $bg;
+
+  &__title {
+    margin: space(2) 0;
+    max-width: 18ch;
+  }
+
+  .dc-lead {
+    margin-bottom: space(3);
+  }
+}
+
+// Espaçamento entre seções: 40px (Design System)
+.dc-section {
+  padding-block: space(5);
+}
+
+.dc-page-hero {
+  padding-block: space(5) space(3);
+
+  h1 {
+    margin: space(1) 0;
+  }
+
+  p {
+    margin: 0;
+    color: $text-muted;
+  }
+}
+
+// Aviso de dados incompletos das APIs públicas
+.dc-note {
+  margin: 0 0 space(2);
+  font-size: 0.875rem;
+  color: $text-muted;
+}
+
+// Efeito do contador de favoritos no cabeçalho
+.dc-badge-fav {
+  @include chip($amber-gold, $text);
+  margin-left: space(0.5);
+  padding: 0 0.5rem;
+  font-family: $font-mono;
+  font-size: 0.7rem;
+}
+
+// Estado "rolando" do modal de receita: foto e texto lado a lado já cuidados pelo grid do Bootstrap
+.dc-fav-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1);
+}

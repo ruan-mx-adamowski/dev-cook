@@ -1,0 +1,19 @@
+// =====================================================================
+// abstracts/_functions.scss — funções Sass
+// Uma função recebe valores e DEVOLVE um valor (@return).
+// =====================================================================
+
+// to-rem(24) -> 1.5rem  (converte px sem unidade para rem, base 16px)
+@function to-rem($px) {
+  @return $px * 0.0625rem;
+}
+
+// space(2) -> 1rem   (múltiplos da grade de 8px do Design System)
+@function space($n) {
+  @return $n * 0.5rem;
+}
+
+// brand("chef") -> #ff6b35   (busca uma cor no mapa $brand-colors)
+@function brand($name) {
+  @return map-get($brand-colors, $name);
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevCook — Criar conta</title>
+  <meta name="description" content="Crie sua conta no DevCook e transforme os ingredientes da sua despensa em receitas.">
+  <meta name="theme-color" content="#1E293B">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+</head>
+<body class="page-auth">
+
+  <main class="auth-page" id="conteudo">
+    <div class="auth-card auth-card--wide">
+      <aside class="auth-aside" aria-labelledby="cad-destaque">
+        <header class="d-flex flex-column gap-3">
+          <span class="dc-eyebrow align-self-start"><i class="bi bi-egg-fried" aria-hidden="true"></i> DevCook Registry</span>
+          <h2 id="cad-destaque" class="h1">Junte-se a devs &amp; <span class="dc-accent">chefs</span> amadores.</h2>
+          <p class="dc-lead">Codifique seu sabor favorito. Transforme ingredientes simples em receitas bem documentadas e fáceis de reproduzir.</p>
+        </header>
+        <figure class="m-0">
+          <picture>
+            <source type="image/webp" srcset="img/hero-pantry-480.webp 480w, img/hero-pantry-960.webp 960w" sizes="(min-width: 992px) 40vw, 0px">
+            <img src="img/hero-pantry-960.jpg" width="960" height="600" alt="Ilustração de uma bancada com ingredientes ao lado de uma janela de terminal" loading="lazy">
+          </picture>
+        </figure>
+        <figure class="dc-terminal">
+          <figcaption class="dc-terminal__head"><span>devcook.meta.json</span><span>v1.1.0</span></figcaption>
+          <pre><code>"stack": ["Bootstrap", "Sass", "jQuery"],
+"apis":  ["ViaCEP", "TheMealDB"]</code></pre>
+        </figure>
+        <ul class="auth-features">
+          <li><i class="bi bi-check-lg" aria-hidden="true"></i><span><strong>CEP automático</strong>Endereço preenchido pela API do ViaCEP.</span></li>
+          <li><i class="bi bi-check-lg" aria-hidden="true"></i><span><strong>Receitas autorais</strong>Publique e organize seu livro de receitas.</span></li>
+        </ul>
+      </aside>
+
+      <section class="auth-form" aria-labelledby="cad-titulo">
+        <header class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+          <div>
+            <a href="index.html" class="dc-brand dc-brand--dark d-lg-none mb-3" aria-label="DevCook — página inicial"><span class="dc-brand__icon"><i class="bi bi-cup-hot" aria-hidden="true"></i></span><span>Dev<span class="dc-brand__accent">Cook</span></span></a>
+            <h1 id="cad-titulo" class="h2 mb-1">Criar conta no DevCook</h1>
+            <p class="text-secondary mb-0">Comece a criar suas obras-primas culinárias.</p>
+          </div>
+          <a href="login.html" class="dc-link small d-inline-flex align-items-center gap-1"><i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar ao login</a>
+        </header>
+
+        <div id="avisoCadastro" role="alert"></div>
+
+        <form id="formCadastro" novalidate>
+          <fieldset class="row g-3 border-0 p-0 m-0">
+            <legend class="visually-hidden">Dados da conta e endereço</legend>
+            <div class="col-12 col-md-6">
+        <div class="dc-field">
+          <label for="cadNome" class="dc-label">Nome completo</label>
+          <div class="dc-input-group"><i class="bi bi-person" aria-hidden="true"></i><input id="cadNome" class="form-control" name="nome" type="text" placeholder="Chef Developer" autocomplete="name" minlength="3" maxlength="80" required aria-describedby="cadNome-msg"></div>
+          <p class="dc-msg" id="cadNome-msg">Informe seu nome completo (mínimo 3 letras).</p>
+        </div>
+            </div>
+            <div class="col-12 col-md-6">
+        <div class="dc-field">
+          <label for="cadEmail" class="dc-label">E-mail</label>
+          <div class="dc-input-group"><i class="bi bi-envelope" aria-hidden="true"></i><input id="cadEmail" class="form-control" name="email" type="email" placeholder="chef@devcook.com" autocomplete="email" maxlength="120" required aria-describedby="cadEmail-msg"></div>
+          <p class="dc-msg" id="cadEmail-msg">Informe um e-mail válido, como chef@devcook.com.</p>
+        </div>
+            </div>
+            <div class="col-12 col-md-6">
+        <div class="dc-field">
+          <label for="cadSenha" class="dc-label">Senha</label>
+          <div class="dc-input-group"><i class="bi bi-lock" aria-hidden="true"></i><input id="cadSenha" class="form-control" name="senha" type="password" placeholder="Crie uma senha" autocomplete="new-password" minlength="6" maxlength="64" pattern="(?=.*[^A-Za-z0-9\s]).{6,}" required aria-describedby="cadSenha-msg"><button type="button" class="dc-eye" data-toggle-password="#cadSenha" aria-label="Mostrar senha"><i class="bi bi-eye" aria-hidden="true"></i></button></div>
+          <p class="dc-msg" id="cadSenha-msg">Use no mínimo 6 caracteres e 1 caractere especial (! @ # $).</p>
+        </div>
+            </div>
+            <div class="col-12 col-md-6">
+        <div class="dc-field">
+          <label for="cadSenha2" class="dc-label">Confirmação de senha</label>
+          <div class="dc-input-group"><i class="bi bi-shield-lock" aria-hidden="true"></i><input id="cadSenha2" class="form-control" name="senha2" type="password" placeholder="Repita a senha" autocomplete="new-password" required aria-describedby="cadSenha2-msg"></div>
+          <p class="dc-msg" id="cadSenha2-msg">As senhas não conferem.</p>
+        </div>
+            </div>
+            <div class="col-12">
+              <ul class="dc-requirements" aria-label="Requisitos de segurança da senha">
+                <li class="w-100">Requisitos de segurança:</li>
+                <li class="dc-req" id="reqTamanho"><i class="bi bi-circle" aria-hidden="true"></i> Mínimo 6 caracteres</li>
+                <li class="dc-req" id="reqEspecial"><i class="bi bi-circle" aria-hidden="true"></i> 1 caractere especial</li>
+                <li class="dc-req" id="reqConfere"><i class="bi bi-circle" aria-hidden="true"></i> Senhas iguais</li>
+              </ul>
+            </div>
+            <div class="col-12 col-md-5">
+        <div class="dc-field dc-mono">
+          <label for="cadCep" class="dc-label">CEP</label>
+          <div class="dc-input-group"><i class="bi bi-geo-alt" aria-hidden="true"></i><input id="cadCep" class="form-control" name="cep" type="text" placeholder="00000-000" inputmode="numeric" maxlength="9" pattern="\d{5}-?\d{3}" autocomplete="postal-code" required aria-describedby="cadCep-msg"></div>
+          <p class="dc-msg" id="cadCep-msg">Informe um CEP válido, ex.: 01310-100.</p>
+        </div>
+              <p class="mb-0 mt-1"><span class="dc-status-api" id="statusCep" role="status">ViaCEP aguardando CEP</span></p>
+            </div>
+            <div class="col-12 col-md-7">
+        <div class="dc-field">
+          <label for="cadRua" class="dc-label">Rua / logradouro</label>
+          <div class="dc-input-group"><input id="cadRua" class="form-control" name="logradouro" type="text" placeholder="Preenchido pelo CEP" readonly aria-describedby="cadRua-msg"></div>
+          <p class="dc-msg" id="cadRua-msg"></p>
+        </div>
+            </div>
+            <div class="col-12 col-md-5">
+        <div class="dc-field">
+          <label for="cadBairro" class="dc-label">Bairro</label>
+          <div class="dc-input-group"><input id="cadBairro" class="form-control" name="bairro" type="text" placeholder="Preenchido pelo CEP" readonly aria-describedby="cadBairro-msg"></div>
+          <p class="dc-msg" id="cadBairro-msg"></p>
+        </div>
+            </div>
+            <div class="col-8 col-md-5">
+        <div class="dc-field">
+          <label for="cadCidade" class="dc-label">Cidade</label>
+          <div class="dc-input-group"><input id="cadCidade" class="form-control" name="cidade" type="text" placeholder="Preenchido pelo CEP" readonly aria-describedby="cadCidade-msg"></div>
+          <p class="dc-msg" id="cadCidade-msg"></p>
+        </div>
+            </div>
+            <div class="col-4 col-md-2">
+        <div class="dc-field dc-mono">
+          <label for="cadUf" class="dc-label">UF</label>
+          <div class="dc-input-group"><input id="cadUf" class="form-control" name="uf" type="text" placeholder="UF" readonly maxlength="2" aria-describedby="cadUf-msg"></div>
+          <p class="dc-msg" id="cadUf-msg"></p>
+        </div>
+            </div>
+            <p class="dc-help col-12 mb-0"><i class="bi bi-cloud-check" aria-hidden="true"></i> O endereço é preenchido automaticamente pela API do ViaCEP.</p>
+            <div class="col-12">
+              <div class="dc-field">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="cadTermos" name="termos" value="1" required aria-describedby="cadTermos-msg">
+                  <label class="form-check-label" for="cadTermos">Concordo com os <button type="button" class="btn btn-link dc-link p-0 align-baseline" data-bs-toggle="modal" data-bs-target="#modal-termos">Termos de Serviço</button> e a <button type="button" class="btn btn-link dc-link p-0 align-baseline" data-bs-toggle="modal" data-bs-target="#modal-privacidade">Política de Privacidade</button>.</label>
+                </div>
+                <p class="dc-msg" id="cadTermos-msg">É preciso aceitar os termos para criar a conta.</p>
+              </div>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn btn-dc w-100 mt-3 d-flex align-items-center justify-content-center gap-2" id="btnCadastro">Criar conta <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+        </form>
+
+        <footer class="auth-form__foot">
+          <i class="bi bi-shield-check" aria-hidden="true"></i> Sua senha é guardada como hash (SHA-256), nunca em texto puro.
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal fade" id="modal-termos" tabindex="-1" aria-labelledby="modal-termos-t" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+      <article class="modal-content dc-modal">
+        <header class="modal-header"><h2 class="modal-title fs-5" id="modal-termos-t">Termos de Serviço</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></header>
+        <div class="modal-body">
+          <p>O DevCook é um projeto acadêmico em desenvolvimento. Ao criar uma conta, você concorda em usar a plataforma de forma respeitosa e em publicar apenas receitas de sua autoria ou com permissão.</p>
+          <p class="mb-0">Este texto é um exemplo e pode mudar conforme o projeto evolui.</p>
+        </div>
+        <footer class="modal-footer"><button type="button" class="btn btn-dc" data-bs-dismiss="modal">Entendi</button></footer>
+      </article>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal-privacidade" tabindex="-1" aria-labelledby="modal-privacidade-t" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+      <article class="modal-content dc-modal">
+        <header class="modal-header"><h2 class="modal-title fs-5" id="modal-privacidade-t">Política de Privacidade</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></header>
+        <div class="modal-body">
+          <p>Os dados informados no cadastro (nome, e-mail e endereço) são usados apenas para o funcionamento do DevCook e ficam no JSON Server local.</p>
+          <p class="mb-0">Este texto é um exemplo e será revisado antes de uma versão pública.</p>
+        </div>
+        <footer class="modal-footer"><button type="button" class="btn btn-dc" data-bs-dismiss="modal">Entendi</button></footer>
+      </article>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/pages/cadastro.js"></script>
+</body>
+</html>

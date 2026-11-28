@@ -1,0 +1,144 @@
+// components/_buttons.scss — botões do Design System
+
+// Base: alvo de toque >= 44px, raio de 8px
+.btn {
+  min-height: to-rem($touch-min);
+  border-radius: to-rem($radius-sm);
+  font-weight: 700;
+}
+
+// Ação principal: Chef Orange com texto claro
+.btn-dc {
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
+  --bs-btn-bg: #{$chef-orange};
+  --bs-btn-hover-bg: #{$chef-orange-dark};
+  --bs-btn-active-bg: #{$chef-orange-dark};
+  --bs-btn-border-color: #{$chef-orange};
+  --bs-btn-hover-border-color: #{$chef-orange-dark};
+  --bs-btn-active-border-color: #{$chef-orange-dark};
+  --bs-btn-focus-shadow-rgb: 255, 107, 53;
+  background: $chef-orange;
+  border-color: $chef-orange;
+  color: #fff;
+
+  &:hover,
+  &:focus-visible {
+    background: $chef-orange-dark;
+    border-color: $chef-orange-dark;
+    color: #fff;
+  }
+
+  &:disabled,
+  &.disabled {
+    background: $chef-orange;
+    border-color: $chef-orange;
+    color: #fff;
+    opacity: 0.65;
+  }
+}
+
+// Ação secundária / limpar filtro: contorno Dev Slate
+.btn-dc-outline {
+  --bs-btn-color: #{$dev-slate};
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #{$dev-slate};
+  --bs-btn-active-bg: #{$dev-slate};
+  --bs-btn-active-color: #fff;
+  --bs-btn-border-color: #{$dev-slate};
+  --bs-btn-hover-border-color: #{$dev-slate};
+  background: transparent;
+  border: 2px solid $dev-slate;
+  color: $dev-slate;
+
+  &:hover,
+  &:focus-visible {
+    background: $dev-slate;
+    color: #fff;
+  }
+}
+
+// Ação neutra (cancelar, fechar)
+.btn-dc-soft {
+  --bs-btn-hover-bg: #e2e8f0;
+  --bs-btn-hover-color: #{$text};
+  --bs-btn-active-bg: #e2e8f0;
+  --bs-btn-active-color: #{$text};
+  background: $surface-elevated;
+  border: 1px solid $border;
+  color: $text;
+
+  &:hover,
+  &:focus-visible {
+    background: #e2e8f0;
+    color: $text;
+  }
+}
+
+// Ação destrutiva (excluir)
+.btn-dc-danger {
+  --bs-btn-hover-bg: #fecaca;
+  --bs-btn-hover-color: #{$error-ink};
+  --bs-btn-active-bg: #fecaca;
+  --bs-btn-active-color: #{$error-ink};
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: $error-ink;
+
+  &:hover,
+  &:focus-visible {
+    background: #fecaca;
+    color: $error-ink;
+  }
+}
+
+// Favoritar: estilo Ghost com estrela Amber Gold
+.dc-fav {
+  @include touch-target;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: $radius-pill;
+  background: rgba(255, 255, 255, 0.92);
+  color: $text-muted;
+  font-size: 1.15rem;
+  transition:
+    transform 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    transform: scale(1.08);
+    color: $amber-gold;
+  }
+
+  .bi-star-fill {
+    display: none;
+  }
+
+  &[aria-pressed="true"] {
+    color: $amber-gold;
+
+    .bi-star {
+      display: none;
+    }
+
+    .bi-star-fill {
+      display: inline;
+    }
+  }
+}
+
+// Botão com aparência de link (Resetar, Esqueceu a senha, Termos)
+.btn-link.dc-link,
+.dc-link {
+  color: $chef-orange-ink;
+  font-weight: 600;
+  text-decoration: none;
+  min-height: 0;
+
+  &:hover {
+    color: #9a3412;
+    text-decoration: underline;
+  }
+}

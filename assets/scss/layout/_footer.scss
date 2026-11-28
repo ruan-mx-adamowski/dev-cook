@@ -1,0 +1,21 @@
+// layout/_footer.scss
+.dc-footer {
+  margin-top: auto;
+  padding-block: space(5);
+  background: $dev-slate;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9375rem;
+
+  a {
+    color: #fff;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(1) space(3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}

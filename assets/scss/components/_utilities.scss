@@ -1,0 +1,27 @@
+// components/_utilities.scss — classes geradas por LAÇO (@each) a partir do mapa $brand-colors
+// Resultado: .text-chef, .bg-chef, .dc-badge--chef, .text-slate ... (uma por cor da marca)
+@each $name, $color in $brand-colors {
+  .text-#{$name} {
+    color: $color !important;
+  }
+
+  .bg-#{$name} {
+    background-color: $color !important;
+  }
+
+  .dc-badge--#{$name} {
+    @include chip(rgba($color, 0.16), $text);
+  }
+}
+
+// Link "pular para o conteúdo" visível ao receber foco (acessibilidade)
+.visually-hidden-focusable:focus {
+  position: fixed;
+  top: space(1);
+  left: space(1);
+  z-index: 2000;
+  padding: space(1) space(2);
+  background: $surface;
+  border-radius: to-rem($radius-sm);
+  box-shadow: $shadow-md;
+}

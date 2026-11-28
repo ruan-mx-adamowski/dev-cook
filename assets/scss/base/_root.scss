@@ -1,0 +1,47 @@
+// base/_root.scss — tokens expostos como variáveis CSS (úteis para depurar no DevTools)
+:root {
+  --dc-orange: #{$chef-orange};
+  --dc-orange-dark: #{$chef-orange-dark};
+  --dc-slate: #{$dev-slate};
+  --dc-amber: #{$amber-gold};
+  --dc-bg: #{$bg};
+  --dc-surface: #{$surface};
+  --dc-surface-elevated: #{$surface-elevated};
+  --dc-text: #{$text};
+  --dc-muted: #{$text-muted};
+  --dc-error: #{$error};
+  --dc-border: #{$border};
+  --dc-section-gap: #{space(5)};
+}
+
+.container {
+  // Design System: margem do container = 20px (a metade vai para cada lado)
+  --bs-gutter-x: #{to-rem(40)};
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+// O <main> cresce e empurra o rodapé para o fim da tela
+main {
+  flex: 1 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

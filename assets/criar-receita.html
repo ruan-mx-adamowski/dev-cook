@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevCook — Nova receita</title>
+  <meta name="description" content="Escreva sua receita autoral no DevCook.">
+  <meta name="theme-color" content="#1E293B">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+</head>
+<body class="page-editor">
+  <a class="visually-hidden-focusable" href="#conteudo">Pular para o conteúdo</a>
+  <header class="dc-header">
+    <div class="container dc-header__bar">
+      <a href="index.html" class="dc-brand" aria-label="DevCook — página inicial"><span class="dc-brand__icon"><i class="bi bi-cup-hot" aria-hidden="true"></i></span><span>Dev<span class="dc-brand__accent">Cook</span></span></a>
+      <nav class="dc-nav-wrap collapse" id="menuPrincipal" aria-label="Principal">
+        <ul class="dc-nav">
+          <li><a href="index.html">Explorar</a></li>
+          <li><a href="minhas-receitas.html">Minhas Receitas</a></li>
+          <li><a href="favoritos.html">Favoritos <span class="dc-badge-fav" id="contadorFavoritos" hidden>0</span></a></li>
+          <li><a href="criar-receita.html" aria-current="page">Criar Receita</a></li>
+          <li><button type="button" data-bs-toggle="modal" data-bs-target="#modal-sobre">Sobre</button></li>
+        </ul>
+      </nav>
+      <form class="dc-header__search" id="formBuscaTopo" role="search" action="index.html" method="get">
+        <div class="dc-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <label for="buscaTopo" class="visually-hidden">Buscar por ingredientes</label>
+          <input type="search" id="buscaTopo" name="q" class="form-control" placeholder="Ingredientes (ex.: alho, tomate, azeite)" autocomplete="off">
+        </div>
+      </form>
+      <ul class="dc-header__actions">
+        <li class="d-lg-none"><button type="button" class="dc-icon-btn" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir ou fechar o menu"><i class="bi bi-list" aria-hidden="true"></i></button></li>
+        <li class="dropdown" id="menuConta">
+          <button type="button" class="dc-icon-btn dc-icon-btn--avatar" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Minha conta"><i class="bi bi-person" aria-hidden="true"></i></button>
+          <ul class="dropdown-menu dropdown-menu-end dc-dropdown" id="menuContaLista">
+            <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>Entrar</a></li>
+            <li><a class="dropdown-item" href="cadastro.html"><i class="bi bi-person-plus me-2" aria-hidden="true"></i>Criar conta</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container dc-section">
+    <header class="dc-page-hero">
+      <span class="dc-eyebrow"><i class="bi bi-pencil-square" aria-hidden="true"></i> Novo rascunho</span>
+      <h1 id="titulo-criar">Escreva sua receita</h1>
+      <p>Conte o que você criou, do primeiro ingrediente ao último passo.</p>
+    </header>
+
+    <div class="row g-4">
+      <section class="col-12 col-lg-8" aria-labelledby="titulo-criar">
+        <div id="avisoCriar" role="alert"></div>
+        <form class="dc-card dc-editor" id="formReceita" novalidate>
+
+          <fieldset class="dc-editor__section">
+            <legend class="dc-form-section"><span class="dc-step-num">1</span> Dê um nome à sua criação</legend>
+            <div class="row g-3">
+              <div class="col-12">
+                <div class="dc-field">
+                  <label for="recTitulo" class="dc-label">Título da receita</label>
+                  <div class="dc-input-group"><i class="bi bi-card-heading" aria-hidden="true"></i><input id="recTitulo" class="form-control" type="text" name="titulo" placeholder="Ex.: Risoto de limão siciliano" minlength="3" maxlength="80" required aria-describedby="recTitulo-msg"></div>
+                  <p class="dc-msg" id="recTitulo-msg">Informe um título com 3 a 80 caracteres.</p>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="dc-field">
+                  <label for="recDescricao" class="dc-label">Descrição curta</label>
+                  <div class="dc-input-group"><i class="bi bi-chat-left-text" aria-hidden="true"></i><input id="recDescricao" class="form-control" type="text" name="descricao" placeholder="Uma frase que abre o apetite" minlength="10" maxlength="160" required aria-describedby="recDescricao-msg"></div>
+                  <p class="dc-msg" id="recDescricao-msg">Escreva de 10 a 160 caracteres.</p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="dc-field">
+                  <label for="recCategoria" class="dc-label">Categoria</label>
+                  <div class="dc-input-group"><i class="bi bi-tags" aria-hidden="true"></i><select id="recCategoria" name="categoria_id" class="form-select" required aria-describedby="recCategoria-msg"><option value="" selected disabled>Selecione...</option></select></div>
+                  <p class="dc-msg" id="recCategoria-msg">Escolha uma categoria.</p>
+                </div>
+              </div>
+              <fieldset class="col-12 col-md-6 border-0 p-0 m-0">
+                <legend class="dc-label">Dificuldade</legend>
+                <div class="dc-seg">
+                  <input type="radio" class="btn-check" name="nivel_dificuldade" id="dif0" value="Fácil" checked><label class="dc-seg__btn" for="dif0">Fácil</label>
+                  <input type="radio" class="btn-check" name="nivel_dificuldade" id="dif1" value="Médio"><label class="dc-seg__btn" for="dif1">Médio</label>
+                  <input type="radio" class="btn-check" name="nivel_dificuldade" id="dif2" value="Difícil"><label class="dc-seg__btn" for="dif2">Difícil</label>
+                </div>
+              </fieldset>
+            </div>
+          </fieldset>
+
+          <fieldset class="dc-editor__section">
+            <legend class="dc-form-section"><span class="dc-step-num">2</span> Ficha técnica</legend>
+            <div class="row g-3">
+              <div class="col-6 col-md-4">
+                <div class="dc-field dc-mono">
+                  <label for="recTempo" class="dc-label">Tempo (HH:MM)</label>
+                  <div class="dc-input-group"><i class="bi bi-stopwatch" aria-hidden="true"></i><input id="recTempo" class="form-control" type="text" name="tempo_preparo" placeholder="00:45" inputmode="numeric" maxlength="5" pattern="\d{2}:[0-5]\d" required aria-describedby="recTempo-msg"></div>
+                  <p class="dc-msg" id="recTempo-msg">Use HH:MM com minutos de 00 a 59, ex.: 00:45.</p>
+                </div>
+              </div>
+              <div class="col-6 col-md-4">
+                <div class="dc-field dc-mono">
+                  <label for="recCalorias" class="dc-label">Calorias (kcal)</label>
+                  <div class="dc-input-group"><i class="bi bi-fire" aria-hidden="true"></i><input id="recCalorias" class="form-control" type="text" name="calorias" placeholder="450" inputmode="numeric" maxlength="4" required aria-describedby="recCalorias-msg"></div>
+                  <p class="dc-msg" id="recCalorias-msg">Informe de 1 a 5000 kcal por porção.</p>
+                </div>
+              </div>
+              <fieldset class="col-12 border-0 p-0 m-0">
+                <legend class="dc-label">Restrições alimentares atendidas</legend>
+                <div class="dc-options">
+                  <div class="form-check"><input class="form-check-input" type="checkbox" name="tags_dieteticas" id="tag0" value="Vegano"><label class="form-check-label" for="tag0">Vegano</label></div>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" name="tags_dieteticas" id="tag1" value="Vegetariano"><label class="form-check-label" for="tag1">Vegetariano</label></div>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" name="tags_dieteticas" id="tag2" value="Sem Glúten"><label class="form-check-label" for="tag2">Sem Glúten</label></div>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" name="tags_dieteticas" id="tag3" value="Low-Carb"><label class="form-check-label" for="tag3">Low-Carb</label></div>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" name="tags_dieteticas" id="tag4" value="Alta Proteína"><label class="form-check-label" for="tag4">Alta Proteína</label></div>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" name="tags_dieteticas" id="tag5" value="Frutos do Mar"><label class="form-check-label" for="tag5">Frutos do Mar</label></div>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" name="tags_dieteticas" id="tag6" value="Aves"><label class="form-check-label" for="tag6">Aves</label></div>
+                </div>
+              </fieldset>
+            </div>
+          </fieldset>
+
+          <fieldset class="dc-editor__section">
+            <legend class="dc-form-section"><span class="dc-step-num">3</span> O que vai na receita</legend>
+            <div class="dc-field">
+              <label for="recIngredientes" class="dc-label">Ingredientes (um por linha)</label>
+              <div class="dc-input-group dc-input-group--area"><i class="bi bi-basket2" aria-hidden="true"></i><textarea id="recIngredientes" class="form-control" name="ingredientes" rows="6" placeholder="300 g de arroz arbóreo&#10;1 limão siciliano&#10;50 g de manteiga" minlength="3" required aria-describedby="recIngredientes-msg"></textarea></div>
+              <p class="dc-msg" id="recIngredientes-msg">Liste pelo menos um ingrediente.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="dc-editor__section">
+            <legend class="dc-form-section"><span class="dc-step-num">4</span> Como se faz</legend>
+            <div class="dc-field">
+              <label for="recPreparo" class="dc-label">Modo de preparo (um passo por linha)</label>
+              <div class="dc-input-group dc-input-group--area"><i class="bi bi-list-ol" aria-hidden="true"></i><textarea id="recPreparo" class="form-control" name="modo_preparo" rows="8" placeholder="Refogue a cebola na manteiga.&#10;Junte o arroz e mexa por 2 minutos." minlength="10" required aria-describedby="recPreparo-msg"></textarea></div>
+              <p class="dc-msg" id="recPreparo-msg">Descreva o modo de preparo (mínimo 10 caracteres).</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="dc-editor__section">
+            <legend class="dc-form-section"><span class="dc-step-num">5</span> Mostre o resultado</legend>
+            <div class="row g-3">
+              <div class="col-12">
+                <div class="dc-field">
+                  <label for="recImagem" class="dc-label">Endereço da foto (https://...)</label>
+                  <div class="dc-input-group"><i class="bi bi-image" aria-hidden="true"></i><input id="recImagem" class="form-control" type="url" name="url_imagem" placeholder="https://..." aria-describedby="recImagem-msg"></div>
+                  <p class="dc-msg" id="recImagem-msg">Informe um endereço válido (https://...) ou envie um arquivo.</p>
+                </div>
+              </div>
+              <div class="col-12">
+                <label for="recArquivo" class="dc-label">…ou envie uma foto do seu computador</label>
+                <input id="recArquivo" class="form-control" type="file" accept="image/*">
+                <p class="dc-help"><i class="bi bi-info-circle" aria-hidden="true"></i> A foto é reduzida e convertida para WebP no navegador antes de salvar.</p>
+                <figure class="dc-preview" id="recPreview" hidden>
+                  <img id="recPreviewImg" src="img/placeholder-recipe.svg" alt="Pré-visualização da foto escolhida" width="320" height="200">
+                </figure>
+              </div>
+            </div>
+          </fieldset>
+
+          <footer class="dc-editor__actions">
+            <button type="reset" class="btn btn-dc-soft d-inline-flex align-items-center justify-content-center gap-2" id="btnLimparForm"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Limpar campos</button>
+            <button type="submit" class="btn btn-dc d-inline-flex align-items-center justify-content-center gap-2" id="btnPublicar">Publicar receita <i class="bi bi-send" aria-hidden="true"></i></button>
+          </footer>
+        </form>
+      </section>
+
+      <aside class="col-12 col-lg-4" aria-label="Dicas de escrita">
+        <section class="dc-card">
+          <h2 class="dc-form-section"><i class="bi bi-lightbulb" aria-hidden="true"></i> Dicas de escrita</h2>
+          <ul class="dc-tips">
+            <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Use um título curto e descritivo.</li>
+            <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Informe o tempo no formato HH:MM (ex.: 00:45).</li>
+            <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Liste um ingrediente por linha, com a quantidade.</li>
+            <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Descreva o preparo passo a passo, um por linha.</li>
+            <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Prefira uma foto horizontal, de boa qualidade.</li>
+          </ul>
+        </section>
+        <section class="dc-card mt-3">
+          <h2 class="dc-form-section"><i class="bi bi-journal-check" aria-hidden="true"></i> Antes de publicar</h2>
+          <p class="mb-0 small text-secondary">Releia os ingredientes e confira se nenhum passo ficou de fora. Depois de publicada, sua receita aparece em <a href="minhas-receitas.html">Minhas Receitas</a>.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div class="modal fade" id="modal-sobre" tabindex="-1" aria-labelledby="modal-sobre-t" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <article class="modal-content dc-modal">
+        <header class="modal-header">
+          <h2 class="modal-title fs-5" id="modal-sobre-t">Sobre o DevCook</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </header>
+        <div class="modal-body">
+          <p>O DevCook ajuda você a descobrir receitas com os ingredientes que já tem em casa, acompanhar calorias e guardar seu próprio livro de receitas.</p>
+          <p class="mb-0 text-secondary">Projeto acadêmico de Desenvolvimento Web: Bootstrap 5.3.8, Sass, jQuery, JSON Server, ViaCEP e TheMealDB.</p>
+        </div>
+        <footer class="modal-footer"><button type="button" class="btn btn-dc" data-bs-dismiss="modal">Entendi</button></footer>
+      </article>
+    </div>
+  </div>
+
+  <footer class="dc-footer">
+    <div class="container">
+      <nav class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4" aria-label="Rodapé">
+        <p class="d-flex flex-wrap align-items-center gap-2 mb-0">
+          <a href="index.html" class="dc-brand dc-brand--sm"><span class="dc-brand__icon"><i class="bi bi-cup-hot" aria-hidden="true"></i></span><span>Dev<span class="dc-brand__accent">Cook</span></span></a>
+          <span>&mdash; Gastronomia orientada a código</span>
+        </p>
+        <ul class="dc-footer__links">
+          <li><a href="https://www.themealdb.com/api.php" target="_blank" rel="noopener">TheMealDB API <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>
+          <li><a href="https://viacep.com.br" target="_blank" rel="noopener">ViaCEP API <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>
+          <li><a href="https://github.com/ruan-mx-adamowski/projeto-dev_cook" target="_blank" rel="noopener">Repositório GitHub <i class="bi bi-github" aria-hidden="true"></i></a></li>
+        </ul>
+      </nav>
+      <p class="d-flex flex-column flex-md-row justify-content-between gap-2 small mb-0">
+        <span>&copy; 2026 DevCook. Projeto acadêmico.</span>
+        <span class="dc-num">v1.1.0 &bull; dev-cookx</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/pages/criar-receita.js"></script>
+</body>
+</html>

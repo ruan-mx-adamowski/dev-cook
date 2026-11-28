@@ -1,0 +1,92 @@
+// =====================================================================
+// abstracts/_variables.scss — DESIGN TOKENS do DevCook
+// Fonte da verdade: docs/designsystem.md
+//
+// IMPORTANTE: este arquivo é importado ANTES do Bootstrap. Como o Bootstrap
+// declara as variáveis dele com "!default", o valor que definimos aqui vence.
+// =====================================================================
+
+// ---------- 1. Paleta de cores (Design System, seção 2) ----------
+$chef-orange: #ff6b35; // primária: ações principais, foco, estados ativos
+$chef-orange-dark: #e85d04; // primária escura: hover/interação
+$chef-orange-ink: #c2410c; // laranja para TEXTO pequeno (contraste AA sobre branco)
+$dev-slate: #1e293b; // secundária: navbar, cabeçalhos, filtros selecionados
+$amber-gold: #ffb703; // destaque: estrela de favoritar
+$bg: #f8fafc; // fundo das telas
+$surface: #ffffff; // cards, formulários, modais
+$surface-elevated: #f1f5f9; // busca, tags, áreas secundárias
+$text: #0f172a; // texto principal
+$text-muted: #64748b; // texto secundário
+$error: #ef4444; // erros de validação e de API
+$error-ink: #b91c1c; // vermelho para TEXTO de erro (contraste AA)
+$ok: #16a34a; // estado "válido" dos campos (derivado)
+$ok-ink: #15803d; // verde para TEXTO de sucesso (contraste AA)
+$border: #e2e8f0; // bordas sutis
+
+// Mapa de cores da marca: alimenta os @each de utilitários (components/_utilities.scss)
+$brand-colors: (
+  "chef": $chef-orange,
+  "slate": $dev-slate,
+  "amber": $amber-gold,
+  "error": $error,
+);
+
+// ---------- 2. Tipografia (seção 3) ----------
+$font-display:
+  "Plus Jakarta Sans",
+  system-ui,
+  -apple-system,
+  "Segoe UI",
+  sans-serif;
+$font-body:
+  "Inter",
+  system-ui,
+  -apple-system,
+  "Segoe UI",
+  sans-serif;
+$font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+// ---------- 3. Grade de 8px, formas e sombras (seções 5 e 6) ----------
+$grid-unit: 8; // px (sem unidade) — usado por space()
+$touch-min: 44; // área de toque mínima em px
+$radius-sm: 8; // inputs, botões
+$radius-md: 12; // cards e filtros
+$radius-lg: 16; // modais
+$radius-pill: 9999px; // pílulas e badges
+$shadow-sm:
+  0 1px 2px rgba(15, 23, 42, 0.06),
+  0 1px 3px rgba(15, 23, 42, 0.04);
+$shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.18);
+
+// ---------- 4. Sobrescritas das variáveis do Bootstrap 5.3.8 ----------
+$primary: $chef-orange;
+$secondary: $dev-slate;
+$warning: $amber-gold;
+$danger: $error;
+$success: $ok;
+$light: $surface-elevated;
+$dark: $dev-slate;
+
+$body-bg: $bg;
+$body-color: $text;
+$body-secondary-color: $text-muted;
+$font-family-sans-serif: $font-body;
+$font-family-monospace: $font-mono;
+$headings-font-family: $font-display;
+$headings-font-weight: 800;
+$headings-color: $text;
+$border-color: $border;
+$link-color: $chef-orange-ink;
+$link-hover-color: #9a3412;
+
+$border-radius: 0.5rem; // 8px
+$border-radius-lg: 0.75rem; // 12px
+$border-radius-xl: 1rem; // 16px
+$border-radius-pill: 9999px;
+
+$input-focus-border-color: $chef-orange;
+$input-focus-box-shadow: 0 0 0 0.25rem rgba(255, 107, 53, 0.25);
+$form-check-input-checked-bg-color: $chef-orange;
+$form-check-input-checked-border-color: $chef-orange;
+$modal-content-border-radius: 1rem;
+$enable-shadows: false;
