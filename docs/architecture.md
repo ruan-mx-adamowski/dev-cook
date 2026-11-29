@@ -45,7 +45,7 @@ dev-cookx/
 └── package.json           # scripts e dependências
 ```
 
-`assets/` é servido pelo próprio JSON Server (`--static ./public`), então **site e API ficam na mesma origem** (`http://localhost:3000`).
+`assets/` é servido pelo próprio JSON Server (`--static ./assets`), então **site e API ficam na mesma origem** (`http://localhost:3000`).
 
 ---
 
