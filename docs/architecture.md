@@ -30,7 +30,7 @@ Para garantir reprodutibilidade, as tecnologias seguem **exatamente** as versõe
 ## 🗂️ Estrutura de Pastas
 
 ```
-dev-cookx/
+dev-cook/
 ├── docs/                  # prd, architecture, designsystem, checklist (+ guias da defesa)
 ├── assets/                # tudo que o navegador abre (raiz do servidor)
 │   ├── *.html             # index, login, cadastro, criar-receita, minhas-receitas, favoritos, 404
