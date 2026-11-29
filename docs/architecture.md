@@ -32,7 +32,7 @@ Para garantir reprodutibilidade, as tecnologias seguem **exatamente** as versõe
 ```
 dev-cookx/
 ├── docs/                  # prd, architecture, designsystem, checklist (+ guias da defesa)
-├── public/                # tudo que o navegador abre (raiz do servidor)
+├── assets/                # tudo que o navegador abre (raiz do servidor)
 │   ├── *.html             # index, login, cadastro, criar-receita, minhas-receitas, favoritos, 404
 │   ├── css/main.css       # GERADO pelo Sass (não editar à mão)
 │   ├── img/               # favicon, placeholder SVG, ilustração WebP/JPG
