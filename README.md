@@ -20,6 +20,7 @@ O **DevCook** é uma aplicação web responsiva para encontrar receitas com base
 ---
 
 ## ▶️ Como rodar
+*(faça isso no terminal, seja o do VsCode ou o do Linux mesmo)
 
 Requisitos: **Node.js 20+** e **npm 10+**.
 
