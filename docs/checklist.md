@@ -28,7 +28,6 @@
   - _Evidência:_ `login.html` e `cadastro.html` (`<picture>` com WebP 480w/960w + JPG de reserva); cards (`ui.js` → `imagemHtml()` monta `<picture>` WebP + JPEG com `srcset` 400/700/1000w e `loading="lazy"`); upload convertido para WebP no navegador (`criar-receita.js` → `arquivoParaWebp`), \*(Ele pode até estar usando e otimizando com o WebP, porém não fui eu quem fez, então, irei desconsiderar).
 =======
   - _Evidência:_ `login.html` e `cadastro.html` (`<picture>` com WebP 480w/960w + JPG de reserva); cards (`ui.js` → `imagemHtml()` monta `<picture>` WebP + JPEG com `srcset` 400/700/1000w e `loading="lazy"`); upload convertido para WebP no navegador (`criar-receita.js` → `arquivoParaWebp`), *(Ele pode até estar usando e otimizando com o WebP, porém não fui eu quem fez, então, irei desconsiderar).
->>>>>>> aab6105e45e4e81d197464268825635155cbe05c
 
 ### RA2 - Realizar tratamento de formulários e aplicar validações customizadas no lado cliente
 
