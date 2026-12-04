@@ -5,9 +5,6 @@
   padding: space(3);
 }
 
-// ---------- Grade de receitas: CSS Grid PURO (sem classes do Bootstrap) ----------
-// auto-fill + minmax = quantas colunas couberem, cada uma com no mínimo 16rem.
-// Mobile: 1 coluna | tablet: 2 | desktop: 3 a 4 (conforme o espaço)
 .dc-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(to-rem(256), 1fr));

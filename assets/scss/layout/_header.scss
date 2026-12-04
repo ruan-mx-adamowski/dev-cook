@@ -8,7 +8,6 @@
   box-shadow: $shadow-md;
 }
 
-// Flexbox PURO (sem classes do Bootstrap): no celular quebra em linhas, no desktop é uma linha só
 .dc-header__bar {
   display: flex;
   flex-wrap: wrap;

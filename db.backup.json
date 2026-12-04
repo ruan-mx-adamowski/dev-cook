@@ -1,0 +1,167 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nome": "Chef Developer",
+      "email": "chef@devcook.com",
+      "senha": "79735f38ffcf959a48e8f8cfc2a0f9ecce65e131b4a08ba23bfd22be054bae3f",
+      "cep": "01310-100",
+      "logradouro": "Avenida Paulista",
+      "bairro": "Bela Vista",
+      "cidade": "São Paulo",
+      "uf": "SP"
+    },
+    {
+      "id": 2,
+      "nome": "Comunidade DevCook",
+      "email": "comunidade@devcook.com",
+      "senha": "a799b4238838c936053fba681c814cf2f4cc12ec553fb9bde36a49c14723c08a",
+      "cep": "80010-000",
+      "logradouro": "Rua XV de Novembro",
+      "bairro": "Centro",
+      "cidade": "Curitiba",
+      "uf": "PR"
+    },
+    {
+      "nome": "Ruan Matheus ADamowski l.",
+      "email": "tatyedfb@gmail.com",
+      "senha": "8f422e01a520afe9e9f0552f9f609db45e82a092efda8c974036c43ba7b79e2a",
+      "cep": "85162-000",
+      "logradouro": "(sem logradouro)",
+      "bairro": "(sem bairro)",
+      "cidade": "Goioxim",
+      "uf": "PR",
+      "id": 3
+    }
+  ],
+  "categorias": [
+    {
+      "id": 1,
+      "nome": "Pratos Principais",
+      "icone": "bi-egg-fried"
+    },
+    {
+      "id": 2,
+      "nome": "Massas",
+      "icone": "bi-basket"
+    },
+    {
+      "id": 3,
+      "nome": "Sobremesas",
+      "icone": "bi-cake2"
+    },
+    {
+      "id": 4,
+      "nome": "Saladas",
+      "icone": "bi-flower1"
+    },
+    {
+      "id": 5,
+      "nome": "Bebidas",
+      "icone": "bi-cup-straw"
+    },
+    {
+      "id": 6,
+      "nome": "Panificação",
+      "icone": "bi-bag"
+    },
+    {
+      "id": 7,
+      "nome": "Sopas",
+      "icone": "bi-cup-hot"
+    }
+  ],
+  "receitas": [
+    {
+      "id": 1,
+      "usuario_id": 2,
+      "categoria_id": 2,
+      "titulo": "Classic Roman Carbonara",
+      "descricao": "Autêntico preparo romano com guanciale tostado, gemas e pecorino. Sem creme de leite.",
+      "ingredientes": "350 g de spaghetti\n150 g de guanciale em cubos\n4 gemas + 1 ovo inteiro\n80 g de queijo pecorino romano ralado\nPimenta-do-reino moída na hora",
+      "modo_preparo": "Cozinhe a massa em água com pouco sal até ficar al dente.\nDoure o guanciale em fogo baixo até ficar crocante.\nMisture as gemas, o ovo e o pecorino em uma tigela.\nJunte tudo fora do fogo com um pouco da água do cozimento e sirva na hora.",
+      "tempo_preparo": "00:25",
+      "calorias": 650,
+      "url_imagem": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80",
+      "tags_dieteticas": "Alta Proteína",
+      "nivel_dificuldade": "Fácil",
+      "criado_em": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "usuario_id": 2,
+      "categoria_id": 1,
+      "titulo": "Roasted Sweet Potato Bowl",
+      "descricao": "Batata-doce caramelizada com especiarias, grão-de-bico, abacate e molho de tahine.",
+      "ingredientes": "2 batatas-doces em cubos\n1 xícara de grão-de-bico cozido\n1 abacate fatiado\n2 colheres de sopa de tahine\nSuco de 1 limão\nAzeite, páprica e sal",
+      "modo_preparo": "Tempere a batata e o grão-de-bico e asse a 200 °C por 30 minutos.\nMisture o tahine, o limão e a água morna para o molho.\nMonte a tigela com o abacate e regue com o molho.",
+      "tempo_preparo": "00:40",
+      "calorias": 420,
+      "url_imagem": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
+      "tags_dieteticas": "Vegano, Vegetariano, Sem Glúten",
+      "nivel_dificuldade": "Fácil",
+      "criado_em": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "usuario_id": 2,
+      "categoria_id": 3,
+      "titulo": "Sea Salt Chocolate Tart",
+      "descricao": "Torta de ganache 70% cacau com textura acetinada e cristais de flor de sal.",
+      "ingredientes": "200 g de farinha de amêndoas\n40 g de cacau em pó\n50 g de manteiga gelada\n250 g de chocolate 70% picado\n200 ml de creme de leite\nFlor de sal",
+      "modo_preparo": "Misture a farinha, o cacau e a manteiga e asse a massa a 180 °C por 12 minutos.\nAqueça o creme e despeje sobre o chocolate picado até formar o ganache.\nCubra a massa com o ganache e leve à geladeira por 3 horas.\nFinalize com flor de sal.",
+      "tempo_preparo": "01:20",
+      "calorias": 540,
+      "url_imagem": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
+      "tags_dieteticas": "Vegetariano",
+      "nivel_dificuldade": "Difícil",
+      "criado_em": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "usuario_id": 1,
+      "categoria_id": 1,
+      "titulo": "Salmão Grelhado com Aspargos",
+      "descricao": "Lombo de salmão selado, pele crocante, servido com aspargos na manteiga.",
+      "ingredientes": "2 filés de salmão com pele\n1 maço de aspargos\n2 dentes de alho picados\n2 colheres de sopa de manteiga\nLimão siciliano, sal e pimenta",
+      "modo_preparo": "Seque e tempere o salmão com sal e pimenta.\nSele com a pele para baixo por 4 minutos.\nVire e junte manteiga, alho e aspargos por mais 3 minutos.\nSirva com limão.",
+      "tempo_preparo": "00:20",
+      "calorias": 380,
+      "url_imagem": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80",
+      "tags_dieteticas": "Low-Carb, Sem Glúten, Alta Proteína",
+      "nivel_dificuldade": "Fácil",
+      "criado_em": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "usuario_id": 1,
+      "categoria_id": 1,
+      "titulo": "Risoto de Cogumelos Selvagens",
+      "descricao": "Arroz arbóreo cozido devagar em caldo caseiro com mix de cogumelos.",
+      "ingredientes": "1 xícara de arroz arbóreo\n200 g de cogumelos\n1/2 xícara de vinho branco\n1 litro de caldo de legumes\n1/2 cebola picada\n50 g de queijo parmesão",
+      "modo_preparo": "Salteie os cogumelos e reserve.\nRefogue a cebola, toste o arroz e adicione o vinho.\nJunte o caldo aos poucos, mexendo por cerca de 18 minutos.\nFinalize com manteiga, parmesão e os cogumelos.",
+      "tempo_preparo": "00:35",
+      "calorias": 490,
+      "url_imagem": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=800&q=80",
+      "tags_dieteticas": "Vegetariano",
+      "nivel_dificuldade": "Médio",
+      "criado_em": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "usuario_id": 2,
+      "categoria_id": 1,
+      "titulo": "Tacos Rápidos de Frango Desfiado",
+      "descricao": "Tortilhas de milho com frango desfiado, guacamole e molho fresco.",
+      "ingredientes": "6 tortilhas de milho\n250 g de frango cozido e desfiado\n1 abacate para o guacamole\n1 tomate picado\nPáprica e cominho",
+      "modo_preparo": "Aqueça o frango com páprica e cominho.\nAqueça as tortilhas.\nMonte com guacamole, frango e tomate.",
+      "tempo_preparo": "00:15",
+      "calorias": 350,
+      "url_imagem": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80",
+      "tags_dieteticas": "Aves, Alta Proteína",
+      "nivel_dificuldade": "Fácil",
+      "criado_em": "2026-11-01T12:00:00.000Z"
+    }
+  ],
+  "favoritos": []
+}
