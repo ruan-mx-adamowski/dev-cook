@@ -30,22 +30,22 @@ Para garantir reprodutibilidade, as tecnologias seguem **exatamente** as versõe
 ## 🗂️ Estrutura de Pastas
 
 ```
-dev-cookx/
+dev-cook/
 ├── docs/                  # prd, architecture, designsystem, checklist (+ guias da defesa)
-├── public/                # tudo que o navegador abre (raiz do servidor)
+├── assets/                # tudo que o navegador abre (raiz do servidor)
 │   ├── *.html             # index, login, cadastro, criar-receita, minhas-receitas, favoritos, 404
 │   ├── css/main.css       # GERADO pelo Sass (não editar à mão)
 │   ├── img/               # favicon, placeholder SVG, ilustração WebP/JPG
-│   └── js/
-│       ├── config.js, storage.js, validators.js, recipes.js
-│       ├── api.js, auth.js, favorites.js, forms.js, ui.js
-│       └── pages/         # um arquivo por página (home, login, cadastro, ...)
-├── src/scss/              # fonte do Sass (abstracts, base, layout, components, pages)
+│   ├── js/
+│   │    ├── config.js, storage.js, validators.js, recipes.js
+│   │    ├── api.js, auth.js, favorites.js, forms.js, ui.js
+│   │    └── pages/         # um arquivo por página (home, login, cadastro, ...)
+│   └── scss/              # fonte do Sass (abstracts, base, layout, components, pages)
 ├── db.json                # banco do JSON Server
 └── package.json           # scripts e dependências
 ```
 
-`public/` é servido pelo próprio JSON Server (`--static ./public`), então **site e API ficam na mesma origem** (`http://localhost:3000`).
+`assets/` é servido pelo próprio JSON Server (`--static ./assets`), então **site e API ficam na mesma origem** (`http://localhost:3000`).
 
 ---
 

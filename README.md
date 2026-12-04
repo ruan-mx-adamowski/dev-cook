@@ -46,38 +46,17 @@ Durante o desenvolvimento, use `npm run dev` (recompila o Sass ao salvar e mant�
 
 ---
 
-## 🗂️ Estrutura
-
-```
-docs/      documentação (PRD, arquitetura, design system, checklist, guias da defesa)
-public/    site (HTML, css/main.css gerado, img, js em módulos)
-src/scss/  fonte do Sass (abstracts, base, layout, components, pages)
-db.json    banco do JSON Server
-```
-
----
-
 ## 📚 Documentação Técnica
 
 - [Product Requirements Document (PRD)](./docs/prd.md) — requisitos e histórias de usuário.
 - [Arquitetura](./docs/architecture.md) — versões, ER (Mermaid), rotas e fluxo de APIs.
 - [Design System](./docs/designsystem.md) — tokens, componentes e implementação em Sass.
-- [Checklist de Indicadores de Desempenho](./docs/checklist.md) — o que foi feito e onde.
-- [Erros encontrados e como corrigir](./docs/erros-e-correcoes.md) · [Aula sobre as mudanças](./docs/aula-mudancas.md) · [Roteiro da defesa](./docs/apresentacao-defesa.md)
 
 ---
 
-## ✅ Checklist (resumo)
+## ✅ Checklist do Projeto
 
-| RA                                    | IDs       | Estado |
-| :------------------------------------ | :-------- | :----- |
-| RA1 — Frameworks CSS e responsividade | ID01–ID10 | ✅     |
-| RA2 — Formulários e validações        | ID11–ID14 | ✅     |
-| RA3 — Ferramentas de desenvolvimento  | ID15–ID19 | ✅     |
-| RA4 — jQuery e plugins                | ID20–ID21 | ✅     |
-| RA5 — Requisições assíncronas         | ID22–ID24 | ✅     |
-
-Detalhes e evidências por item em [`docs/checklist.md`](./docs/checklist.md).
+Detalhes e evidências por item em [`docs/checklist.md`](./docs/checklist.md) o que foi feito e onde.
 
 ---
 

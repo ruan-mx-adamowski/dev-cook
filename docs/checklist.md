@@ -24,7 +24,11 @@
 - [x] **ID09:** Aplica técnicas de responsividade de imagens usando CSS (`object-fit`, containers com unidades relativas).
   - _Evidência:_ `.dc-recipe__media` (`aspect-ratio` + `img { object-fit: cover }`), `.dc-modal img`, `.auth-aside img`, `.dc-preview img`.
 - [ ] **ID10:** Otimiza imagens usando formatos modernos (WebP) e carregamento adaptativo (`srcset`, `picture`).
+<<<<<<< HEAD
   - _Evidência:_ `login.html` e `cadastro.html` (`<picture>` com WebP 480w/960w + JPG de reserva); cards (`ui.js` → `imagemHtml()` monta `<picture>` WebP + JPEG com `srcset` 400/700/1000w e `loading="lazy"`); upload convertido para WebP no navegador (`criar-receita.js` → `arquivoParaWebp`), \*(Ele pode até estar usando e otimizando com o WebP, porém não fui eu quem fez, então, irei desconsiderar).
+=======
+  - _Evidência:_ `login.html` e `cadastro.html` (`<picture>` com WebP 480w/960w + JPG de reserva); cards (`ui.js` → `imagemHtml()` monta `<picture>` WebP + JPEG com `srcset` 400/700/1000w e `loading="lazy"`); upload convertido para WebP no navegador (`criar-receita.js` → `arquivoParaWebp`), *(Ele pode até estar usando e otimizando com o WebP, porém não fui eu quem fez, então, irei desconsiderar).
+>>>>>>> aab6105e45e4e81d197464268825635155cbe05c
 
 ### RA2 - Realizar tratamento de formulários e aplicar validações customizadas no lado cliente
 
