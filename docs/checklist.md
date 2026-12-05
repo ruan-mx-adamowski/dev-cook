@@ -28,7 +28,6 @@
   - _Evidência:_ `login.html` e `cadastro.html` (`<picture>` com WebP 480w/960w + JPG de reserva); cards (`ui.js` → `imagemHtml()` monta `<picture>` WebP + JPEG com `srcset` 400/700/1000w e `loading="lazy"`); upload convertido para WebP no navegador (`criar-receita.js` → `arquivoParaWebp`), \*(Ele pode até estar usando e otimizando com o WebP, porém não fui eu quem fez, então, irei desconsiderar).
 =======
   - _Evidência:_ `login.html` e `cadastro.html` (`<picture>` com WebP 480w/960w + JPG de reserva); cards (`ui.js` → `imagemHtml()` monta `<picture>` WebP + JPEG com `srcset` 400/700/1000w e `loading="lazy"`); upload convertido para WebP no navegador (`criar-receita.js` → `arquivoParaWebp`), *(Ele pode até estar usando e otimizando com o WebP, porém não fui eu quem fez, então, irei desconsiderar).
->>>>>>> aab6105e45e4e81d197464268825635155cbe05c
 
 ### RA2 - Realizar tratamento de formulários e aplicar validações customizadas no lado cliente
 
@@ -49,8 +48,8 @@
   - _Evidência:_ `.gitignore` (node_modules, .env, logs, editores) e commits pequenos descritivos na branch `main`.
 - [x] **ID17:** Mantém um `README.md` padronizado, conforme template da disciplina, com checklist preenchido.
   - _Evidência:_ `README.md` (tecnologias, como rodar, estrutura, telas, checklist resumido, link para este arquivo).
-- [x] **ID18:** Organiza arquivos do projeto de forma modular, seguindo padrão de exemplo fornecido (`/docs`, `/public`, `/src`).
-  - _Evidência:_ pastas `docs/`, `public/` (o que o navegador abre) e `src/` (o que precisa ser compilado: Sass). JavaScript dividido em módulos por responsabilidade.
+- [x] **ID18:** Organiza arquivos do projeto de forma modular, seguindo padrão de exemplo fornecido (`/docs` e `/assets`).
+  - _Evidência:_ pastas `docs/`, `assets/` (o que o navegador abre) e `scss/` (o que precisa ser compilado: Sass). JavaScript dividido em módulos por responsabilidade.
 - [x] **ID19:** Configura linters e formatadores (ESLint, Prettier) para manter qualidade e padronização do código.
   - _Evidência:_ `.eslintrc.json`, `.prettierrc.json`, `.editorconfig`; comandos `npm run lint` e `npm run format`.
 
