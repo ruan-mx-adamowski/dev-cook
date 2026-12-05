@@ -32,6 +32,17 @@
       "cidade": "Goioxim",
       "uf": "PR",
       "id": 3
+    },
+    {
+      "nome": "Maria",
+      "email": "maria@devcook.com",
+      "senha": "b7bde4586015fe83af31b6cdf3ab32881a3f2e9f91e59196833cde9b67f6cb75",
+      "cep": "85162-000",
+      "logradouro": "(sem logradouro)",
+      "bairro": "(sem bairro)",
+      "cidade": "Goioxim",
+      "uf": "PR",
+      "id": 4
     }
   ],
   "categorias": [

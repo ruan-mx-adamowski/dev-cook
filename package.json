@@ -1,5 +1,5 @@
 {
-  "name": "dev-cookx",
+  "name": "dev-cook",
   "version": "1.1.0",
   "private": true,
   "description": "DevCook — catálogo inteligente de receitas por ingredientes (Bootstrap 5.3.8, Sass, jQuery, JSON Server, ViaCEP e TheMealDB).",
